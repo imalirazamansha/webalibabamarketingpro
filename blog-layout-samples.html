@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Blog Layout Samples — 8 Mobile Designs</title>
+<meta name="description" content="8 mobile-first blog and tools website layout samples inspired by top content websites.">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;background:#14161a;color:#e8e9eb}
+a{color:inherit;text-decoration:none}
+.top{padding:28px 18px 10px;max-width:480px;margin:0 auto}
+.top h1{font-size:26px;line-height:1.2;letter-spacing:-.4px}
+.top p{color:#a7adb8;font-size:14px;line-height:1.6;margin-top:8px}
+.index{max-width:480px;margin:14px auto 0;padding:0 14px;display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.index a{background:#1e2128;border:1px solid #2c303a;border-radius:12px;padding:12px;font-size:13px;font-weight:700;line-height:1.35}
+.index a span{display:block;color:#8b93a3;font-weight:500;font-size:11.5px;margin-top:3px}
+.label{max-width:480px;margin:34px auto 0;padding:0 18px}
+.label h2{font-size:19px;letter-spacing:-.3px}
+.label p{color:#a7adb8;font-size:13px;line-height:1.55;margin-top:5px}
+.label .back{color:#7dd3fc;font-size:12px;font-weight:700}
+.phone{max-width:430px;margin:14px auto 0;background:#fff;color:#111;border-radius:26px;overflow:hidden;box-shadow:0 16px 44px rgba(0,0,0,.45);position:relative}
+@media(max-width:470px){.phone{border-radius:0;max-width:100%}}
+.pad{padding:18px}
+.chip{display:inline-block;padding:6px 11px;border-radius:999px;font-size:11.5px;font-weight:700;white-space:nowrap}
+.chips{display:flex;gap:7px;overflow-x:auto;padding-bottom:4px;scrollbar-width:none}
+.chips::-webkit-scrollbar{display:none}
+.bottomnav{display:flex;justify-content:space-around;border-top:1px solid #e7e7e7;padding:10px 4px 14px;font-size:10.5px;font-weight:700;color:#777;background:#fff}
+.bottomnav b{color:inherit}
+.bottomnav div{text-align:center;line-height:1.5}
+.bottomnav i{display:block;font-style:normal;font-size:17px}
+.art{border-top:1px dashed #ddd;margin-top:6px}
+footer.page{max-width:480px;margin:0 auto;padding:36px 18px 60px;color:#8b93a3;font-size:13px;line-height:1.7;text-align:center}
+</style>
+</head>
+<body>
+<div class="top" id="top">
+<h1>Blog Layout Samples</h1>
+<p>8 mobile-first designs, har aik kisi top website se inspired, copy nahi. Neeche naam par tap karein, seedha us layout par pohanch jayenge. Har layout mein homepage + article dono ki jhalak hai.</p>
+</div>
+<nav class="index">
+<a href="#l1">1 · Healthline jaisa<span>Trust editorial, reviewer badge</span></a>
+<a href="#l2">2 · NerdWallet jaisa<span>Guides + calculator box</span></a>
+<a href="#l3">3 · The Spruce jaisa<span>Home magazine, bari tasveer</span></a>
+<a href="#l4">4 · Investopedia jaisa<span>Dictionary, term of the day</span></a>
+<a href="#l5">5 · Serious Eats jaisa<span>Food editorial, recipe card</span></a>
+<a href="#l6">6 · Pinch of Yum jaisa<span>Personal food blog, garam rang</span></a>
+<a href="#l7">7 · Ahrefs jaisa<span>Data/research, dark header</span></a>
+<a href="#l8">8 · Editorial Akhbaar<span>Cream paper, number list</span></a>
+</nav>
+
+<!-- ============ LAYOUT 1 HEALTHLINE ============ -->
+<div class="label" id="l1"><h2>Layout 1 — Healthline jaisa (trust editorial)</h2>
+<p>Khaas baat: saaf safed, teal rang, har article par author + medical reviewer + update date. Trust sab se pehle. <a class="back" href="#top">↑ Upar</a></p></div>
+<div class="phone" style="font-family:-apple-system,'Segoe UI',Roboto,sans-serif">
+<div style="display:flex;justify-content:space-between;align-items:center;padding:14px 18px;border-bottom:1px solid #e6eeee">
+<div style="font-size:21px;font-weight:800;color:#0b3b39">well<span style="color:#0e7c7b">guide</span></div>
+<div style="font-size:12px;font-weight:700;color:#0e7c7b;border:1.5px solid #0e7c7b;border-radius:999px;padding:6px 12px">Search</div></div>
+<div class="chips" style="padding:12px 18px 2px">
+<span class="chip" style="background:#0e7c7b;color:#fff">Sleep</span><span class="chip" style="background:#e6f2f2;color:#0b3b39">Nutrition</span><span class="chip" style="background:#e6f2f2;color:#0b3b39">Fitness</span><span class="chip" style="background:#e6f2f2;color:#0b3b39">Mental Health</span><span class="chip" style="background:#e6f2f2;color:#0b3b39">Gut Health</span></div>
+<div class="pad">
+<div style="font-size:10.5px;font-weight:800;letter-spacing:.14em;color:#0e7c7b">EVIDENCE-BASED · REVIEWED BY EXPERTS</div>
+<h1 style="font-size:29px;line-height:1.15;letter-spacing:-.5px;color:#0b2e2c;margin:8px 0">Why you wake up at 3 a.m. — and what actually helps</h1>
+<p style="font-size:15px;line-height:1.6;color:#42565a">Waking in the middle of the night is common, and usually fixable. Here is what sleep doctors check first, before any supplement.</p>
+<div style="display:flex;gap:10px;align-items:center;margin:16px 0;padding:12px;background:#f2f8f8;border-radius:14px">
+<div style="width:42px;height:42px;border-radius:50%;background:#0e7c7b;color:#fff;display:flex;align-items:center;justify-content:center;font-weight:800">SM</div>
+<div style="font-size:12px;line-height:1.5;color:#42565a">Written by <b style="color:#0b2e2c">Sara Mitchell</b><br>Medically reviewed by <b style="color:#0b2e2c">Dr. James Lee, MD</b><br><span style="color:#7d9296">Updated 10 Dec 2026 · 7 min read</span></div>
+<div style="margin-left:auto;background:#0e7c7b;color:#fff;font-size:10px;font-weight:800;padding:5px 8px;border-radius:999px">✓ REVIEWED</div></div>
+<div style="height:150px;border-radius:16px;background:radial-gradient(circle at 78% 22%,#ffe9a8 0 26px,transparent 27px),linear-gradient(160deg,#123c4a,#0e7c7b);position:relative">
+<span style="position:absolute;left:12px;bottom:12px;background:rgba(255,255,255,.92);font-size:10.5px;font-weight:700;padding:5px 9px;border-radius:999px;color:#0b3b39">Asli photo yahan aayegi</span></div>
+<div class="art" style="margin-top:18px;padding-top:16px">
+<div style="font-size:10.5px;font-weight:800;letter-spacing:.14em;color:#0e7c7b">ARTICLE PAGE KI JHALAK</div>
+<h2 style="font-size:21px;line-height:1.25;color:#0b2e2c;margin:7px 0">The short answer</h2>
+<p style="font-size:15.5px;line-height:1.7;color:#2c3e42"><b>Most 3 a.m. wake-ups come from three things:</b> a warm room, late caffeine, and a racing mind. Fix those first, in that order, before buying anything.</p>
+<div style="background:#f2f8f8;border-left:4px solid #0e7c7b;border-radius:0 12px 12px 0;padding:13px 15px;margin-top:14px;font-size:14px;line-height:1.65;color:#2c3e42"><b>Doctor's note:</b> If you snore loudly or stop breathing in sleep, see a doctor — that is not a habit problem.</div>
+<h3 style="font-size:17px;color:#0b2e2c;margin:18px 0 8px">More from Sleep</h3>
+<div style="display:grid;gap:10px">
+<div style="display:flex;gap:12px;align-items:center"><div style="width:64px;height:52px;flex:0 0 64px;border-radius:10px;background:linear-gradient(135deg,#0e7c7b,#39b5a8)"></div><div><b style="font-size:14.5px;line-height:1.35;display:block">Magnesium for sleep: what studies really say</b><span style="font-size:11.5px;color:#7d9296">Nutrition · 6 min</span></div></div>
+<div style="display:flex;gap:12px;align-items:center"><div style="width:64px;height:52px;flex:0 0 64px;border-radius:10px;background:linear-gradient(135deg,#123c4a,#2a7f9e)"></div><div><b style="font-size:14.5px;line-height:1.35;display:block">The 20-minute wind-down routine that works</b><span style="font-size:11.5px;color:#7d9296">Sleep · 4 min</span></div></div>
+</div></div></div>
+<div class="bottomnav"><div style="color:#0e7c7b"><i>⌂</i>Home</div><div><i>☰</i>Topics</div><div><i>⌕</i>Search</div><div><i>♡</i>Saved</div></div>
+</div>
+
+<!-- ============ LAYOUT 2 NERDWALLET ============ -->
+<div class="label" id="l2"><h2>Layout 2 — NerdWallet jaisa (guides + tools)</h2>
+<p>Khaas baat: calculator homepage par hi hai, guide ke saath tool. Blog + tools mix ki sab se mazboot misal. <a class="back" href="#top">↑ Upar</a></p></div>
+<div class="phone" style="font-family:-apple-system,'Segoe UI',Roboto,sans-serif;background:#f6f8f7">
+<div style="background:#0a2e2a;color:#fff;padding:16px 18px 22px;border-radius:0 0 24px 24px">
+<div style="display:flex;justify-content:space-between;align-items:center"><div style="font-size:20px;font-weight:900">money<span style="color:#3ddc97">nest</span></div><div style="font-size:11px;font-weight:700;background:rgba(255,255,255,.14);padding:6px 11px;border-radius:999px">☰ Menu</div></div>
+<h1 style="font-size:28px;line-height:1.15;letter-spacing:-.5px;margin:18px 0 8px">Smart money moves, explained simply</h1>
+<p style="font-size:14px;line-height:1.6;color:#b9d6cf">Guides, calculators and honest comparisons — reviewed by editors, updated monthly.</p>
+<div style="background:#fff;color:#0a2e2a;border-radius:18px;padding:16px;margin-top:18px;box-shadow:0 12px 28px rgba(0,0,0,.25)">
+<div style="display:flex;justify-content:space-between;align-items:center"><b style="font-size:14px">Mortgage Calculator</b><span style="background:#e2f7ec;color:#067647;font-size:10px;font-weight:800;padding:4px 8px;border-radius:999px">FREE TOOL</span></div>
+<div style="display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:13px">
+<label style="font-size:10px;font-weight:800;color:#64748b;letter-spacing:.06em">HOME PRICE<input value="$350,000" style="width:100%;margin-top:5px;padding:11px;border:1.5px solid #e2e8f0;border-radius:11px;font-weight:800;font-size:14px;color:#0a2e2a"></label>
+<label style="font-size:10px;font-weight:800;color:#64748b;letter-spacing:.06em">DOWN PAYMENT<input value="$70,000" style="width:100%;margin-top:5px;padding:11px;border:1.5px solid #e2e8f0;border-radius:11px;font-weight:800;font-size:14px;color:#0a2e2a"></label></div>
+<button style="width:100%;margin-top:13px;background:#00a67e;color:#fff;border:0;border-radius:12px;padding:14px;font-weight:900;font-size:15px">Calculate payment →</button>
+<div style="text-align:center;font-size:12px;color:#64748b;margin-top:10px">Estimated monthly: <b style="color:#0a2e2a;font-size:16px">$1,842</b> <span style="color:#067647;font-weight:700">· taxes incl.</span></div>
+</div></div>
+<div class="pad">
+<div style="display:flex;justify-content:space-between;align-items:end"><h2 style="font-size:19px;letter-spacing:-.3px;color:#0a2e2a">Popular right now</h2><span style="font-size:11px;font-weight:800;color:#00a67e">SEE ALL →</span></div>
+<div style="display:grid;gap:10px;margin-top:13px">
+<div style="background:#fff;border:1px solid #e4ebe8;border-radius:16px;padding:15px"><span class="chip" style="background:#e2f7ec;color:#067647">GUIDE</span><b style="display:block;font-size:16px;line-height:1.35;margin-top:8px;color:#0a2e2a">Best high-yield savings accounts this month</b><span style="font-size:11.5px;color:#7a8a86">Updated 1 Dec 2026 · Fact-checked ✓</span></div>
+<div style="background:#fff;border:1px solid #e4ebe8;border-radius:16px;padding:15px"><span class="chip" style="background:#fff3d6;color:#92580a">CALCULATOR</span><b style="display:block;font-size:16px;line-height:1.35;margin-top:8px;color:#0a2e2a">Compound interest: see your money grow</b><span style="font-size:11.5px;color:#7a8a86">Free · No sign-up · 30 seconds</span></div>
+<div style="background:#fff;border:1px solid #e4ebe8;border-radius:16px;padding:15px"><span class="chip" style="background:#e6ecff;color:#2b4acb">COMPARISON</span><b style="display:block;font-size:16px;line-height:1.35;margin-top:8px;color:#0a2e2a">Rent vs buy in 2026: the honest maths</b><span style="font-size:11.5px;color:#7a8a86">Editors' pick · 9 min read</span></div>
+</div>
+<div class="art" style="margin-top:20px;padding-top:16px">
+<div style="font-size:10.5px;font-weight:800;letter-spacing:.14em;color:#00a67e">ARTICLE PAGE KI JHALAK</div>
+<h2 style="font-size:21px;line-height:1.25;color:#0a2e2a;margin:7px 0">How much house can you actually afford?</h2>
+<p style="font-size:15.5px;line-height:1.7;color:#33413d"><b>Short answer:</b> keep your total housing payment under 28% of your gross monthly income. On $6,000 a month, that is $1,680 — including taxes and insurance.</p>
+<div style="background:#0a2e2a;color:#fff;border-radius:16px;padding:16px;margin-top:14px"><div style="font-size:11px;font-weight:800;letter-spacing:.1em;color:#3ddc97">TRY IT YOURSELF</div><b style="display:block;font-size:16px;margin:6px 0">Affordability calculator</b><span style="font-size:13px;color:#b9d6cf">Enter your income, get your safe price range instantly.</span></div>
+</div></div>
+<div class="bottomnav"><div style="color:#00a67e"><i>⌂</i>Home</div><div><i>▦</i>Tools</div><div><i>☰</i>Guides</div><div><i>⌕</i>Search</div></div>
+</div>
+
+<!-- ============ LAYOUT 3 THE SPRUCE ============ -->
+<div class="label" id="l3"><h2>Layout 3 — The Spruce jaisa (home magazine)</h2>
+<p>Khaas baat: bari tasveer, magazine wali heading, category chips. Ghar/cleaning/DIY niche ke liye. <a class="back" href="#top">↑ Upar</a></p></div>
+<div class="phone" style="font-family:-apple-system,'Segoe UI',Roboto,sans-serif">
+<div style="display:flex;justify-content:space-between;align-items:center;padding:14px 18px">
+<div style="font-family:Georgia,serif;font-size:24px;font-weight:900;color:#1d3557">the <span style="color:#e76f51;font-style:italic">homely</span></div>
+<div style="font-size:18px;color:#1d3557">⌕ &nbsp;☰</div></div>
+<div class="chips" style="padding:2px 18px 12px;border-bottom:1px solid #f0e9e2">
+<span class="chip" style="background:#1d3557;color:#fff">Cleaning</span><span class="chip" style="background:#f6efe7;color:#5b4a3a">Decorating</span><span class="chip" style="background:#f6efe7;color:#5b4a3a">Gardening</span><span class="chip" style="background:#f6efe7;color:#5b4a3a">DIY Projects</span><span class="chip" style="background:#f6efe7;color:#5b4a3a">Pets</span></div>
+<div style="height:230px;background:linear-gradient(180deg,rgba(0,0,0,0) 35%,rgba(20,25,40,.78)),repeating-linear-gradient(90deg,#d9c7a7 0 46px,#e4d4b8 46px 92px);position:relative">
+<div style="position:absolute;left:18px;right:18px;bottom:16px;color:#fff">
+<span style="background:#e76f51;font-size:10px;font-weight:800;letter-spacing:.12em;padding:5px 9px;border-radius:999px">EDITOR'S PICK</span>
+<h1 style="font-family:Georgia,serif;font-size:27px;line-height:1.15;margin-top:10px">12 small kitchen fixes that make cooking calmer</h1>
+<div style="font-size:12px;color:#e8e2d8;margin-top:7px">By Emma Wilson · Updated Dec 2026</div></div></div>
+<div class="pad">
+<h2 style="font-family:Georgia,serif;font-size:20px;color:#1d3557">Trending in Cleaning</h2>
+<div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:13px">
+<div><div style="height:96px;border-radius:14px;background:linear-gradient(140deg,#a8dadc,#457b9d)"></div><span style="font-size:10px;font-weight:800;letter-spacing:.1em;color:#e76f51;display:block;margin-top:9px">CLEANING</span><b style="font-size:14.5px;line-height:1.35;display:block;margin-top:3px;color:#22304a">How to clean grout without scrubbing for hours</b></div>
+<div><div style="height:96px;border-radius:14px;background:linear-gradient(140deg,#f4a261,#e76f51)"></div><span style="font-size:10px;font-weight:800;letter-spacing:.1em;color:#e76f51;display:block;margin-top:9px">LAUNDRY</span><b style="font-size:14.5px;line-height:1.35;display:block;margin-top:3px;color:#22304a">White towels turning grey? Do this once a month</b></div>
+<div><div style="height:96px;border-radius:14px;background:linear-gradient(140deg,#90be6d,#43aa8b)"></div><span style="font-size:10px;font-weight:800;letter-spacing:.1em;color:#e76f51;display:block;margin-top:9px">GARDEN</span><b style="font-size:14.5px;line-height:1.35;display:block;margin-top:3px;color:#22304a">7 herbs that survive a dark kitchen window</b></div>
+<div><div style="height:96px;border-radius:14px;background:linear-gradient(140deg,#f9c74f,#f3722c)"></div><span style="font-size:10px;font-weight:800;letter-spacing:.1em;color:#e76f51;display:block;margin-top:9px">DIY</span><b style="font-size:14.5px;line-height:1.35;display:block;margin-top:3px;color:#22304a">Fix a dripping tap with one $4 washer</b></div>
+</div>
+<div class="art" style="margin-top:20px;padding-top:16px">
+<div style="font-size:10.5px;font-weight:800;letter-spacing:.14em;color:#e76f51">ARTICLE PAGE KI JHALAK</div>
+<h2 style="font-family:Georgia,serif;font-size:22px;line-height:1.25;color:#1d3557;margin:7px 0">How often should you clean a washing machine?</h2>
+<p style="font-size:15.5px;line-height:1.7;color:#3d4759"><b>Short answer:</b> once a month if you wash daily, every two months otherwise. The smell is mould in the rubber seal, not your clothes.</p>
+<div style="background:#fdf6ee;border:1px solid #f0dfc9;border-radius:14px;padding:14px 16px;margin-top:14px;font-size:14px;line-height:1.9;color:#5b4a3a"><b style="color:#1d3557">You will need:</b><br>☐ White vinegar &nbsp; ☐ Old toothbrush<br>☐ Microfibre cloth &nbsp; ☐ 20 minutes</div>
+</div></div>
+<div class="bottomnav"><div style="color:#e76f51"><i>⌂</i>Home</div><div><i>▦</i>Rooms</div><div><i>⌕</i>Search</div><div><i>♡</i>Saved</div></div>
+</div>
+
+<!-- ============ LAYOUT 4 INVESTOPEDIA ============ -->
+<div class="label" id="l4"><h2>Layout 4 — Investopedia jaisa (dictionary)</h2>
+<p>Khaas baat: har mushkil lafz ki definition ka alag page, "term of the day", A–Z index. Definition wali search pakarne ke liye. <a class="back" href="#top">↑ Upar</a></p></div>
+<div class="phone" style="font-family:Georgia,'Times New Roman',serif;background:#fffdf8">
+<div style="background:#10243e;color:#fff;padding:15px 18px">
+<div style="display:flex;justify-content:space-between;align-items:center"><div style="font-size:21px;font-weight:900;letter-spacing:-.3px">Fin<span style="color:#f2b705">Terms</span></div><div style="font-family:-apple-system,sans-serif;font-size:11px;font-weight:700;background:rgba(255,255,255,.14);padding:6px 11px;border-radius:999px">☰ Menu</div></div>
+<div style="background:#fff;border-radius:12px;margin-top:15px;padding:12px 14px;display:flex;justify-content:space-between;align-items:center">
+<span style="font-family:-apple-system,sans-serif;font-size:13.5px;color:#8a94a6">Search 12,000+ definitions…</span><span style="color:#10243e;font-size:17px">⌕</span></div>
+<div style="display:flex;gap:6px;margin-top:13px;font-family:-apple-system,sans-serif;font-size:11px;font-weight:800">
+<span style="background:#f2b705;color:#10243e;padding:5px 9px;border-radius:6px">A</span><span style="background:rgba(255,255,255,.14);padding:5px 9px;border-radius:6px">B</span><span style="background:rgba(255,255,255,.14);padding:5px 9px;border-radius:6px">C</span><span style="background:rgba(255,255,255,.14);padding:5px 9px;border-radius:6px">D</span><span style="background:rgba(255,255,255,.14);padding:5px 9px;border-radius:6px">E</span><span style="background:rgba(255,255,255,.14);padding:5px 9px;border-radius:6px">F</span><span style="background:rgba(255,255,255,.14);padding:5px 9px;border-radius:6px">G–Z →</span></div>
+</div>
+<div class="pad">
+<div style="border:2px solid #10243e;border-radius:16px;padding:17px;background:#fff">
+<div style="font-family:-apple-system,sans-serif;font-size:10px;font-weight:800;letter-spacing:.16em;color:#b8860b">★ TERM OF THE DAY</div>
+<h1 style="font-size:30px;line-height:1.12;color:#10243e;margin:8px 0 4px">Compound Interest</h1>
+<div style="font-style:italic;color:#7a7466;font-size:13.5px">noun · finance basics</div>
+<p style="font-size:15.5px;line-height:1.65;color:#33302a;margin-top:11px">Interest earned on both your original money <b>and</b> the interest it already earned. It is why starting early beats saving more later.</p>
+<div style="background:#fdf6dd;border-radius:12px;padding:13px 15px;margin-top:13px;font-family:-apple-system,sans-serif;font-size:13.5px;line-height:1.65;color:#5c4d12"><b>Example:</b> $1,000 at 8% for 30 years becomes <b>$10,063</b> — without adding a cent.</div>
+<div style="font-family:-apple-system,sans-serif;font-size:11.5px;color:#8a94a6;margin-top:12px">Reviewed by <b style="color:#10243e">M. Carter, CFA</b> · Updated 8 Dec 2026</div>
+</div>
+<h2 style="font-size:19px;color:#10243e;margin:20px 0 4px">Most looked up</h2>
+<div style="font-family:-apple-system,sans-serif">
+<div style="display:flex;justify-content:space-between;padding:13px 2px;border-bottom:1px solid #eee5d2"><div><b style="font-size:15px;color:#10243e">Inflation</b><div style="font-size:12px;color:#8a94a6">Why money loses value over time</div></div><span style="color:#b8860b;font-weight:900">›</span></div>
+<div style="display:flex;justify-content:space-between;padding:13px 2px;border-bottom:1px solid #eee5d2"><div><b style="font-size:15px;color:#10243e">APR vs APY</b><div style="font-size:12px;color:#8a94a6">The difference that costs you money</div></div><span style="color:#b8860b;font-weight:900">›</span></div>
+<div style="display:flex;justify-content:space-between;padding:13px 2px;border-bottom:1px solid #eee5d2"><div><b style="font-size:15px;color:#10243e">Index Fund</b><div style="font-size:12px;color:#8a94a6">Own the whole market in one fund</div></div><span style="color:#b8860b;font-weight:900">›</span></div>
+</div>
+<div class="art" style="margin-top:18px;padding-top:16px">
+<div style="font-family:-apple-system,sans-serif;font-size:10.5px;font-weight:800;letter-spacing:.14em;color:#b8860b">DEFINITION PAGE KI JHALAK</div>
+<h2 style="font-size:22px;color:#10243e;margin:7px 0">What Is Inflation?</h2>
+<p style="font-size:15.5px;line-height:1.7;color:#33302a"><b>Inflation</b> is the rate at which prices rise over time, so each dollar buys a little less than it did last year.</p>
+<div style="display:flex;gap:7px;flex-wrap:wrap;margin-top:13px;font-family:-apple-system,sans-serif">
+<span class="chip" style="background:#fdf6dd;color:#5c4d12">Related: Deflation</span><span class="chip" style="background:#fdf6dd;color:#5c4d12">CPI</span><span class="chip" style="background:#fdf6dd;color:#5c4d12">Interest Rates</span></div>
+</div></div>
+</div>
+
+<!-- ============ LAYOUT 5 SERIOUS EATS ============ -->
+<div class="label" id="l5"><h2>Layout 5 — Serious Eats jaisa (food editorial)</h2>
+<p>Khaas baat: serif font, laal accent, recipe card mein time/servings, "tested" wali tafseel. <a class="back" href="#top">↑ Upar</a></p></div>
+<div class="phone" style="font-family:Georgia,'Times New Roman',serif;background:#fffaf3">
+<div style="text-align:center;padding:18px 18px 12px;border-bottom:3px double #2b2118">
+<div style="font-size:27px;font-weight:900;letter-spacing:-.5px;color:#2b2118">The Tested <span style="color:#c0392b">Kitchen</span></div>
+<div style="font-family:-apple-system,sans-serif;font-size:10px;font-weight:800;letter-spacing:.2em;color:#8a7a68;margin-top:5px">RECIPES WE COOKED 12 TIMES SO YOU COOK ONCE</div></div>
+<div class="chips" style="padding:12px 18px 2px;font-family:-apple-system,sans-serif">
+<span class="chip" style="background:#c0392b;color:#fff">Recipes</span><span class="chip" style="background:#f3e7d7;color:#5b4a3a">Techniques</span><span class="chip" style="background:#f3e7d7;color:#5b4a3a">Equipment</span><span class="chip" style="background:#f3e7d7;color:#5b4a3a">Science</span></div>
+<div class="pad">
+<div style="height:190px;border-radius:6px;background:radial-gradient(circle at 50% 55%,#f7d08a 0 52px,#e8a04c 53px 78px,transparent 79px),linear-gradient(150deg,#7a3b2e,#4a241c);position:relative">
+<span style="position:absolute;left:12px;top:12px;background:#c0392b;color:#fff;font-family:-apple-system,sans-serif;font-size:10px;font-weight:800;letter-spacing:.1em;padding:5px 9px">TESTED 14 TIMES</span></div>
+<h1 style="font-size:28px;line-height:1.14;color:#2b2118;margin:15px 0 8px">The crispiest roast potatoes, every single time</h1>
+<p style="font-size:15px;line-height:1.65;color:#5b4a3a">The secret is not the fat. It is roughing up the edges after parboiling, so every corner turns to glass.</p>
+<div style="font-family:-apple-system,sans-serif;font-size:12px;color:#8a7a68;margin-top:11px">By <b style="color:#2b2118">Daniel Cho</b> · Updated 5 Dec 2026 · 214 comments</div>
+<div style="background:#fff;border:1.5px solid #2b2118;border-radius:6px;padding:16px;margin-top:17px">
+<div style="font-family:-apple-system,sans-serif;font-size:10px;font-weight:800;letter-spacing:.16em;color:#c0392b">RECIPE CARD</div>
+<div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin-top:12px;text-align:center;font-family:-apple-system,sans-serif">
+<div style="background:#fffaf3;border:1px solid #f0e2cf;border-radius:8px;padding:9px 2px"><b style="font-size:15px;color:#2b2118">15 min</b><div style="font-size:10px;color:#8a7a68;font-weight:700">PREP</div></div>
+<div style="background:#fffaf3;border:1px solid #f0e2cf;border-radius:8px;padding:9px 2px"><b style="font-size:15px;color:#2b2118">55 min</b><div style="font-size:10px;color:#8a7a68;font-weight:700">COOK</div></div>
+<div style="background:#fffaf3;border:1px solid #f0e2cf;border-radius:8px;padding:9px 2px"><b style="font-size:15px;color:#2b2118">4–6</b><div style="font-size:10px;color:#8a7a68;font-weight:700">SERVINGS</div></div></div>
+<div style="font-size:14.5px;line-height:2;color:#3d2f24;margin-top:13px">☐ 1.5 kg floury potatoes<br>☐ 60 ml olive oil or duck fat<br>☐ 1 tsp baking soda <span style="color:#c0392b;font-weight:700">(the trick)</span><br>☐ Flaky salt, rosemary</div>
+<button style="width:100%;margin-top:13px;background:#c0392b;color:#fff;border:0;border-radius:6px;padding:13px;font-weight:800;font-family:-apple-system,sans-serif;font-size:14px">Jump to Recipe ↓</button>
+</div>
+<div class="art" style="margin-top:19px;padding-top:16px">
+<div style="font-family:-apple-system,sans-serif;font-size:10.5px;font-weight:800;letter-spacing:.14em;color:#c0392b">ARTICLE PAGE KI JHALAK</div>
+<h2 style="font-size:21px;line-height:1.25;color:#2b2118;margin:7px 0">Why baking soda makes potatoes crisp</h2>
+<p style="font-size:15.5px;line-height:1.7;color:#3d2f24">Alkaline water breaks down the potato surface into a starchy paste. In hot fat, that paste becomes the crunchy shell.</p>
+</div></div>
+<div class="bottomnav" style="background:#fffaf3"><div style="color:#c0392b"><i>⌂</i>Home</div><div><i>▦</i>Recipes</div><div><i>⌕</i>Search</div><div><i>♡</i>Saved</div></div>
+</div>
+
+<!-- ============ LAYOUT 6 PINCH OF YUM ============ -->
+<div class="label" id="l6"><h2>Layout 6 — Pinch of Yum jaisa (personal blog)</h2>
+<p>Khaas baat: garam rang, personal awaaz, "main ne banaya" wali feel, bari gol tasveer. Chhota blog baray banne ki misal. <a class="back" href="#top">↑ Upar</a></p></div>
+<div class="phone" style="font-family:-apple-system,'Segoe UI',Roboto,sans-serif;background:#fff9f1">
+<div style="padding:16px 18px 0;display:flex;justify-content:space-between;align-items:center">
+<div style="font-family:Georgia,serif;font-size:23px;font-weight:900;color:#3e2a1e">a pinch of <span style="color:#c05621;font-style:italic">home</span></div>
+<div style="font-size:11px;font-weight:800;background:#fdebd7;color:#9c4221;padding:7px 11px;border-radius:999px">☰ Menu</div></div>
+<div class="pad">
+<div style="font-family:'Segoe Script',cursive;color:#c05621;font-size:17px;transform:rotate(-2deg)">hi, I'm Emma — I cook, you relax →</div>
+<h1 style="font-family:Georgia,serif;font-size:31px;line-height:1.12;color:#3e2a1e;margin:9px 0">Cozy dinners for busy weeknights</h1>
+<p style="font-size:14.5px;line-height:1.65;color:#7a5c48">Real recipes from my small kitchen, tested on my very honest family. Most ready in 30 minutes.</p>
+<div style="margin-top:17px;height:205px;border-radius:110px 110px 18px 18px;background:linear-gradient(165deg,#f6c177,#e88ca0 58%,#c86b98);position:relative">
+<div style="position:absolute;left:14px;bottom:14px;background:rgba(255,251,245,.95);border-radius:13px;padding:11px 13px;max-width:80%">
+<div style="font-size:10px;font-weight:800;letter-spacing:.12em;color:#c05621">MOST LOVED</div>
+<div style="font-family:Georgia,serif;font-weight:800;font-size:16px;line-height:1.3;color:#3e2a1e">Creamy garlic pasta (one pan!)</div>
+<div style="font-size:11.5px;color:#a07b63;margin-top:3px">★ 4.9 · 2,314 reviews · 25 min</div></div></div>
+<div class="chips" style="margin-top:16px">
+<span class="chip" style="background:#3e2a1e;color:#fff9f1">Weeknight</span><span class="chip" style="background:#fff;border:1px solid #f0dfce;color:#7a5c48">Slow Cooker</span><span class="chip" style="background:#fff;border:1px solid #f0dfce;color:#7a5c48">Baking</span><span class="chip" style="background:#fff;border:1px solid #f0dfce;color:#7a5c48">Healthy-ish</span></div>
+<h2 style="font-family:Georgia,serif;font-size:20px;color:#3e2a1e;margin:19px 0 3px">Fresh from the kitchen</h2>
+<div style="display:grid;gap:10px;margin-top:11px">
+<div style="display:flex;gap:12px;align-items:center;background:#fff;border:1px solid #f3e4d3;border-radius:18px;padding:12px"><div style="width:58px;height:58px;flex:0 0 58px;border-radius:14px;background:#fdebd7;display:flex;align-items:center;justify-content:center;font-size:23px">🍲</div><div><b style="font-family:Georgia,serif;font-size:15.5px;line-height:1.3;color:#3e2a1e;display:block">Slow cooker chicken soup</b><span style="font-size:11.5px;color:#a07b63">Set it, forget it · ★ 4.8</span></div></div>
+<div style="display:flex;gap:12px;align-items:center;background:#fff;border:1px solid #f3e4d3;border-radius:18px;padding:12px"><div style="width:58px;height:58px;flex:0 0 58px;border-radius:14px;background:#e6f4ea;display:flex;align-items:center;justify-content:center;font-size:23px">🥗</div><div><b style="font-family:Georgia,serif;font-size:15.5px;line-height:1.3;color:#3e2a1e;display:block">Crunchy chopped salad jars</b><span style="font-size:11.5px;color:#a07b63">Meal prep · ★ 4.9</span></div></div>
+</div>
+<div style="background:#3e2a1e;color:#fff9f1;border-radius:20px;padding:18px;margin-top:17px">
+<div style="font-family:'Segoe Script',cursive;color:#f6c177;font-size:16px">free printable</div>
+<div style="font-family:Georgia,serif;font-size:20px;font-weight:800;line-height:1.3;margin-top:4px">5 dinners, 1 grocery list</div>
+<button style="margin-top:12px;background:#f6c177;color:#3e2a1e;border:0;border-radius:999px;padding:11px 17px;font-weight:900;font-size:12.5px">Send it to me →</button></div>
+<div class="art" style="margin-top:19px;padding-top:16px">
+<div style="font-size:10.5px;font-weight:800;letter-spacing:.14em;color:#c05621">ARTICLE PAGE KI JHALAK</div>
+<h2 style="font-family:Georgia,serif;font-size:21px;line-height:1.25;color:#3e2a1e;margin:7px 0">The pasta my kids ask for every Friday</h2>
+<p style="font-size:15.5px;line-height:1.7;color:#5b4636">I have made this at least forty times. The sauce is just garlic, cream and parmesan — but the order you add them changes everything.</p>
+</div></div>
+</div>
+
+<!-- ============ LAYOUT 7 AHREFS ============ -->
+<div class="label" id="l7"><h2>Layout 7 — Ahrefs jaisa (data / research blog)</h2>
+<p>Khaas baat: dark header, orange accent, chart aur number wali research post. Data se trust banta hai. <a class="back" href="#top">↑ Upar</a></p></div>
+<div class="phone" style="font-family:-apple-system,'Segoe UI',Roboto,sans-serif;background:#fbfbfc">
+<div style="background:#0f172a;color:#fff;padding:16px 18px 20px">
+<div style="display:flex;justify-content:space-between;align-items:center"><div style="font-size:20px;font-weight:900">rank<span style="color:#ff7a1a">lab</span></div><div style="font-size:11px;font-weight:700;background:rgba(255,255,255,.13);padding:6px 11px;border-radius:999px">☰ Menu</div></div>
+<div style="font-size:10.5px;font-weight:800;letter-spacing:.16em;color:#ff7a1a;margin-top:19px">ORIGINAL RESEARCH · DEC 2026</div>
+<h1 style="font-size:27px;line-height:1.16;letter-spacing:-.5px;margin:8px 0">We studied 1M Google results. Titles got shorter.</h1>
+<p style="font-size:14px;line-height:1.6;color:#b6c2d9">Pages ranking in the top 3 now use titles under 50 characters, 18% more often than last year.</p>
+<div style="background:#fff;border-radius:16px;padding:16px;margin-top:17px;color:#0f172a">
+<div style="font-size:11px;font-weight:800;color:#64748b;letter-spacing:.08em">TOP-3 PAGES BY TITLE LENGTH</div>
+<div style="display:flex;align-items:flex-end;gap:9px;height:96px;margin-top:14px">
+<div style="flex:1;text-align:center"><div style="height:38px;background:#cbd5e1;border-radius:6px 6px 0 0"></div><div style="font-size:10px;color:#64748b;margin-top:6px;font-weight:700">70+</div></div>
+<div style="flex:1;text-align:center"><div style="height:58px;background:#94a3b8;border-radius:6px 6px 0 0"></div><div style="font-size:10px;color:#64748b;margin-top:6px;font-weight:700">60</div></div>
+<div style="flex:1;text-align:center"><div style="height:84px;background:#ff7a1a;border-radius:6px 6px 0 0"></div><div style="font-size:10px;color:#0f172a;margin-top:6px;font-weight:900">50 ✓</div></div>
+<div style="flex:1;text-align:center"><div style="height:66px;background:#475569;border-radius:6px 6px 0 0"></div><div style="font-size:10px;color:#64748b;margin-top:6px;font-weight:700">40</div></div>
+<div style="flex:1;text-align:center"><div style="height:30px;background:#cbd5e1;border-radius:6px 6px 0 0"></div><div style="font-size:10px;color:#64748b;margin-top:6px;font-weight:700">30</div></div></div>
+<div style="font-size:11.5px;color:#64748b;margin-top:11px">Source: RankLab index, 1,000,000 results, Nov 2026</div>
+</div></div>
+<div class="pad">
+<div style="display:flex;gap:10px;align-items:center">
+<div style="width:40px;height:40px;border-radius:50%;background:#ff7a1a;color:#fff;display:flex;align-items:center;justify-content:center;font-weight:900">JT</div>
+<div style="font-size:12px;line-height:1.5;color:#64748b"><b style="color:#0f172a;font-size:13.5px">Josh Turner</b><br>Head of Research · 12 Dec 2026 · 9 min</div></div>
+<h2 style="font-size:19px;letter-spacing:-.3px;color:#0f172a;margin:20px 0 4px">Latest studies</h2>
+<div style="display:grid;gap:10px;margin-top:11px">
+<div style="background:#fff;border:1px solid #e6e9f0;border-radius:15px;padding:15px"><span class="chip" style="background:#fff1e6;color:#c2570a">STUDY</span><b style="display:block;font-size:15.5px;line-height:1.4;margin-top:8px;color:#0f172a">AI Overviews cut position-1 clicks by 58%</b><span style="font-size:11.5px;color:#8a94a6">Data: 300k keywords · Updated Dec 2026</span></div>
+<div style="background:#fff;border:1px solid #e6e9f0;border-radius:15px;padding:15px"><span class="chip" style="background:#e8f0fe;color:#2b4acb">GUIDE</span><b style="display:block;font-size:15.5px;line-height:1.4;margin-top:8px;color:#0f172a">Internal linking: the 2026 field guide</b><span style="font-size:11.5px;color:#8a94a6">Step by step · Free template inside</span></div>
+<div style="background:#fff;border:1px solid #e6e9f0;border-radius:15px;padding:15px"><span class="chip" style="background:#e2f7ec;color:#067647">FREE TOOL</span><b style="display:block;font-size:15.5px;line-height:1.4;margin-top:8px;color:#0f172a">Keyword difficulty checker</b><span style="font-size:11.5px;color:#8a94a6">No sign-up · Instant result</span></div>
+</div>
+<div class="art" style="margin-top:19px;padding-top:16px">
+<div style="font-size:10.5px;font-weight:800;letter-spacing:.14em;color:#ff7a1a">ARTICLE PAGE KI JHALAK</div>
+<h2 style="font-size:21px;line-height:1.25;color:#0f172a;margin:7px 0">Key takeaways</h2>
+<div style="font-size:15px;line-height:1.75;color:#334155">→ Short titles win more clicks in AI results<br>→ Numbers in titles still work, brackets do not<br>→ Brand name at the end helps, not the start</div>
+</div></div>
+<div class="bottomnav"><div style="color:#ff7a1a"><i>⌂</i>Home</div><div><i>▦</i>Studies</div><div><i>⚒</i>Tools</div><div><i>⌕</i>Search</div></div>
+</div>
+
+<!-- ============ LAYOUT 8 EDITORIAL AKHBAAR ============ -->
+<div class="label" id="l8"><h2>Layout 8 — Editorial Akhbaar style</h2>
+<p>Khaas baat: cream paper, kaala serif, laal accent, number wali list. AI template bilkul nahi lagta, purani magazine jaisa hai. <a class="back" href="#top">↑ Upar</a></p></div>
+<div class="phone" style="font-family:Georgia,'Times New Roman',serif;background:#faf6ee;color:#1a1714">
+<div style="padding:15px 18px 11px;border-bottom:3px double #1a1714;display:flex;justify-content:space-between;align-items:flex-end">
+<div><div style="font-family:-apple-system,sans-serif;font-size:9px;letter-spacing:.22em;font-weight:800">EST. 2026 · WEEKLY GUIDES</div>
+<div style="font-size:27px;font-weight:900;letter-spacing:-.5px">The Fix-It <span style="color:#b42318">Journal</span></div></div>
+<div style="font-size:20px">☰</div></div>
+<div style="display:flex;gap:15px;padding:10px 18px;border-bottom:1px solid #d8cfbe;font-family:-apple-system,sans-serif;font-size:11px;font-weight:800;letter-spacing:.06em">
+<span style="color:#b42318">HOME</span><span>GUIDES</span><span>TOOLS</span><span>ABOUT</span></div>
+<div class="pad">
+<div style="font-family:-apple-system,sans-serif;font-size:10px;font-weight:800;letter-spacing:.18em;color:#b42318">MOST READ THIS WEEK</div>
+<h1 style="font-size:33px;line-height:1.06;letter-spacing:-.5px;margin:9px 0 10px">Why your sink smells — and the 10-minute fix</h1>
+<p style="font-size:15.5px;line-height:1.6;color:#4a4238">No plumber, no chemicals from the back of the cupboard. Just the three causes nobody checks first.</p>
+<div style="display:flex;gap:10px;align-items:center;margin:15px 0;font-family:-apple-system,sans-serif">
+<div style="width:35px;height:35px;border-radius:50%;background:#1a1714;color:#faf6ee;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:12px">AR</div>
+<div style="font-size:11.5px;line-height:1.45"><b>Ali Raza</b><br><span style="color:#8a7d68">Updated 12 Dec 2026 · 6 min read</span></div></div>
+<div style="height:165px;border:1px solid #d8cfbe;background:repeating-linear-gradient(45deg,#e7dcc4 0 12px,#efe5cf 12px 24px);position:relative">
+<span style="position:absolute;left:12px;bottom:12px;background:#1a1714;color:#faf6ee;font-family:-apple-system,sans-serif;font-size:10px;font-weight:700;letter-spacing:.08em;padding:5px 9px">ASLI PHOTO YAHAN AAYEGI</span></div>
+<div style="border-top:2px solid #1a1714;margin-top:19px;padding-top:13px;font-family:-apple-system,sans-serif;font-size:10px;font-weight:800;letter-spacing:.18em">LATEST GUIDES</div>
+<div style="display:flex;gap:14px;padding:14px 0;border-bottom:1px solid #e3d9c6"><div style="font-size:25px;font-weight:900;color:#c9b995">01</div><div><b style="font-size:17px;line-height:1.3;display:block">How often should you really clean a washing machine?</b><span style="font-family:-apple-system,sans-serif;font-size:11px;color:#8a7d68">Cleaning · 4 min</span></div></div>
+<div style="display:flex;gap:14px;padding:14px 0;border-bottom:1px solid #e3d9c6"><div style="font-size:25px;font-weight:900;color:#c9b995">02</div><div><b style="font-size:17px;line-height:1.3;display:block">The $12 tool that saves a $200 repair bill</b><span style="font-family:-apple-system,sans-serif;font-size:11px;color:#8a7d68">Home · 5 min</span></div></div>
+<div style="display:flex;gap:14px;padding:14px 0;border-bottom:1px solid #e3d9c6"><div style="font-size:25px;font-weight:900;color:#c9b995">03</div><div><b style="font-size:17px;line-height:1.3;display:block">Paint peeling in the bathroom? Read this first</b><span style="font-family:-apple-system,sans-serif;font-size:11px;color:#8a7d68">DIY · 7 min</span></div></div>
+<div style="background:#1a1714;color:#faf6ee;padding:19px;margin-top:17px">
+<div style="font-size:20px;font-weight:800;line-height:1.3">One useful fix, every Sunday morning.</div>
+<p style="font-family:-apple-system,sans-serif;font-size:12.5px;color:#cfc4ac;line-height:1.55;margin-top:7px">No spam. Unsubscribe anytime.</p>
+<div style="display:flex;gap:6px;margin-top:13px"><div style="flex:1;background:#2a251f;border:1px solid #4a4238;padding:11px;font-family:-apple-system,sans-serif;font-size:12.5px;color:#8a7d68">Your email</div>
+<button style="background:#b42318;color:#fff;border:0;padding:11px 16px;font-weight:800;font-family:-apple-system,sans-serif;font-size:12.5px">Join</button></div></div>
+<div class="art" style="border-top:1px solid #d8cfbe;margin-top:19px;padding-top:16px">
+<div style="font-family:-apple-system,sans-serif;font-size:10.5px;font-weight:800;letter-spacing:.14em;color:#b42318">ARTICLE PAGE KI JHALAK</div>
+<h2 style="font-size:22px;line-height:1.25;margin:7px 0">Start with the trap, not the chemicals</h2>
+<p style="font-size:16px;line-height:1.75;color:#33302a"><span style="font-size:38px;font-weight:900;float:left;line-height:.85;padding:4px 8px 0 0;color:#b42318">N</span>ine times out of ten, the smell lives in the U-bend under your sink. A bucket, ten minutes, and an old toothbrush fix what sprays only hide.</p>
+</div></div>
+<div class="bottomnav" style="background:#faf6ee;border-top:1px solid #d8cfbe"><div style="color:#b42318"><i>⌂</i>Home</div><div><i>☰</i>Guides</div><div><i>⚒</i>Tools</div><div><i>⌕</i>Search</div></div>
+</div>
+
+<footer class="page">
+Ye 8 sample layouts hain, sirf design ki jhalak ke liye.<br>
+Asli website mein naam, logo, rang aur niche aap ke faislay se hoga.<br>
+<a href="#top" style="color:#7dd3fc;font-weight:700">↑ Upar wapas jayein</a>
+</footer>
+</body>
+</html>
