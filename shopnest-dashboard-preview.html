@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ShopNest Dashboard — Live Preview</title>
+<style>
+*{box-sizing:border-box;margin:0;font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+:root{--bg:#050b14;--glass:rgba(16,28,44,.72);--glass2:rgba(255,255,255,.045);--line:rgba(140,190,255,.14);--txt:#eef5ff;--mut:#8fa6bf;--blue:#2f8cff;--cyan:#22d3ee;--green:#34d399;--lime:#a3e635;--amber:#fbbf24;--red:#fb7185;--orange:#fb923c}
+body{background:radial-gradient(900px 600px at 85% -10%,rgba(251,146,60,.55),transparent 60%),radial-gradient(1000px 700px at -10% 110%,rgba(34,211,238,.35),transparent 60%),radial-gradient(800px 500px at 40% 0,rgba(47,140,255,.25),transparent 60%),var(--bg);color:var(--txt);min-height:100vh;overflow-x:hidden;transition:background .6s,color .6s}
+body.light{--bg:#eef3ea;--glass:rgba(255,255,255,.78);--glass2:rgba(20,60,40,.05);--line:rgba(20,80,50,.14);--txt:#12241a;--mut:#5c7264}
+.orb{position:fixed;right:-70px;top:-90px;width:280px;height:280px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#ffd9a0,#fb923c 55%,#ea580c);filter:blur(2px);opacity:.9;animation:float 7s ease-in-out infinite;pointer-events:none}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(18px)}}
+.app{display:flex;gap:18px;padding:18px;max-width:1440px;margin:auto;position:relative}
+.side{width:228px;flex:0 0 228px;background:linear-gradient(180deg,rgba(18,52,110,.92),rgba(8,24,52,.92));border:1px solid var(--line);border-radius:22px;padding:18px 12px;backdrop-filter:blur(18px);box-shadow:0 24px 60px rgba(0,0,0,.45),inset 0 1px 0 rgba(255,255,255,.15);height:calc(100vh - 36px);position:sticky;top:18px;color:#eaf3ff}
+.logo{display:flex;gap:10px;align-items:center;padding:4px 8px 16px}.logo b{font-size:19px}.logo span{color:var(--lime)}
+.mark{width:34px;height:34px;border-radius:11px;background:linear-gradient(135deg,var(--blue),var(--cyan));display:grid;place-items:center;font-weight:900;box-shadow:0 8px 22px rgba(47,140,255,.5)}
+.search{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.12);border-radius:12px;padding:9px 11px;color:#b9cee8;font-size:13px;margin-bottom:14px}
+.nav{display:grid;gap:4px}.nav button{all:unset;cursor:pointer;display:flex;justify-content:space-between;align-items:center;padding:10px 12px;border-radius:12px;color:#c7d9f2;font-size:14px;transition:.25s}
+.nav button:hover{background:rgba(255,255,255,.09);transform:translateX(3px)}
+.nav button.on{background:linear-gradient(90deg,var(--blue),#1d6fe0);color:#fff;box-shadow:0 10px 24px rgba(47,140,255,.45)}
+.badge{background:var(--amber);color:#231600;font-size:11px;font-weight:800;border-radius:99px;padding:2px 8px}
+.side .foot{position:absolute;bottom:16px;left:12px;right:12px;font-size:12px;color:#b9cee8}
+.toggle{width:44px;height:24px;border-radius:99px;background:rgba(255,255,255,.18);position:relative;cursor:pointer;display:inline-block;vertical-align:middle}
+.toggle i{position:absolute;left:3px;top:3px;width:18px;height:18px;border-radius:50%;background:var(--lime);transition:.35s cubic-bezier(.6,0,.2,1.4)}
+body.light .toggle i{left:23px;background:#fff}
+main{flex:1;min-width:0}
+.top{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:14px}
+h1{font-size:27px;letter-spacing:-.02em}.sub{color:var(--mut);font-size:13px;margin-top:3px}
+.pill{background:var(--glass);border:1px solid var(--line);border-radius:99px;padding:8px 14px;font-size:13px;backdrop-filter:blur(14px)}
+.live-dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--lime);margin-right:7px;animation:pulse 1.6s infinite}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(163,230,53,.6)}100%{box-shadow:0 0 0 10px rgba(163,230,53,0)}}
+.grid{display:grid;grid-template-columns:repeat(12,1fr);gap:14px}
+.card{background:var(--glass);border:1px solid var(--line);border-radius:20px;padding:18px;backdrop-filter:blur(18px);box-shadow:0 18px 44px rgba(0,0,0,.35),inset 0 1px 0 rgba(255,255,255,.08);opacity:0;transform:translateY(18px);animation:rise .7s cubic-bezier(.2,.8,.2,1) forwards;transition:transform .3s,box-shadow .3s}
+.card:hover{transform:translateY(-3px);box-shadow:0 26px 54px rgba(0,0,0,.42)}
+@keyframes rise{to{opacity:1;transform:none}}
+.kpi{grid-column:span 3}.kpi small{color:var(--mut);font-size:12px}.kpi .num{font-size:34px;font-weight:800;letter-spacing:-.03em;margin:6px 0 2px}
+.delta{font-size:12px;font-weight:700}.up{color:var(--green)}.warn{color:var(--amber)}
+.span8{grid-column:span 8}.span4{grid-column:span 4}.span12{grid-column:span 12}.span6{grid-column:span 6}
+.card h3{font-size:15px;margin-bottom:4px}.card p{color:var(--mut);font-size:12px}
+.filters{display:flex;gap:6px;flex-wrap:wrap}.filters button{all:unset;cursor:pointer;padding:7px 13px;border-radius:99px;background:var(--glass2);border:1px solid var(--line);font-size:12px;transition:.25s}
+.filters button.on{background:var(--blue);color:#fff;box-shadow:0 8px 20px rgba(47,140,255,.45)}
+canvas{width:100%;height:250px;display:block}
+.legend{display:flex;gap:16px;font-size:12px;color:var(--mut)}.dot{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:6px}
+.seg{display:flex;gap:6px;margin:14px 0 6px}.seg i{height:12px;border-radius:99px;transition:width 1.2s cubic-bezier(.2,.8,.2,1)}
+.bar-row{display:grid;grid-template-columns:110px 1fr 64px;gap:10px;align-items:center;font-size:13px;margin:11px 0}
+.track{height:9px;background:var(--glass2);border-radius:99px;overflow:hidden}.track i{display:block;height:100%;width:0;border-radius:99px;transition:width 1.2s cubic-bezier(.2,.8,.2,1)}
+.board{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:14px}
+.col{background:var(--glass2);border:1px dashed var(--line);border-radius:16px;padding:12px;min-height:190px;transition:.25s}
+.col.over{border-color:var(--lime);background:rgba(163,230,53,.08);transform:scale(1.015)}
+.col h4{font-size:13px;margin-bottom:10px}.col h4 span{color:var(--mut);font-weight:500}
+.job{background:linear-gradient(160deg,rgba(255,255,255,.10),rgba(255,255,255,.03));border:1px solid var(--line);border-radius:14px;padding:11px;margin-bottom:9px;cursor:grab;font-size:12px;transition:.25s;user-select:none}
+body.light .job{background:#fff}
+.job:hover{transform:translateY(-2px) rotate(-.4deg)}.job:active{cursor:grabbing}.job.drag{opacity:.45;transform:rotate(2deg) scale(1.03)}
+.job b{font-size:13px}.job .amt{float:right;font-weight:800}
+.chip{display:inline-block;padding:2px 8px;border-radius:99px;font-size:11px;font-weight:700;margin-top:7px}
+table{width:100%;border-collapse:collapse;font-size:13px;margin-top:10px}td,th{padding:10px 8px;border-bottom:1px solid var(--line);text-align:left}th{color:var(--mut);font-size:11px;text-transform:uppercase;letter-spacing:.06em}
+.view{display:none}.view.on{display:block;animation:fade .45s ease}@keyframes fade{from{opacity:0;transform:translateY(10px)}to{opacity:1}}
+.toast{position:fixed;bottom:22px;left:50%;transform:translate(-50%,80px);background:#0b1f16;color:#d9f99d;border:1px solid rgba(163,230,53,.4);padding:12px 20px;border-radius:99px;font-size:13px;transition:.45s cubic-bezier(.2,.8,.2,1.2);z-index:9;box-shadow:0 18px 40px rgba(0,0,0,.5)}
+.toast.show{transform:translate(-50%,0)}
+.gauge{display:grid;place-items:center;padding:8px}.gauge .big{font-size:40px;font-weight:800;margin-top:-64px}.gauge small{color:var(--mut)}
+@media(max-width:900px){.app{flex-direction:column;padding:12px}.side{width:100%;flex:none;height:auto;position:static}.nav{display:flex;overflow-x:auto;padding-bottom:4px}.nav button{white-space:nowrap}.side .foot{position:static;margin-top:10px}.kpi{grid-column:span 6}.span8,.span4,.span6{grid-column:span 12}.board{grid-template-columns:1fr 1fr}}
+</style></head><body>
+<div class="orb"></div>
+<div class="app">
+<aside class="side">
+ <div class="logo"><div class="mark">S</div><div><b>Shop<span>Nest</span></b><div style="font-size:11px;color:#9fb8d8">Tapkart · Owner</div></div></div>
+ <div class="search">Search (talaash karein)…</div>
+ <nav class="nav" id="nav">
+  <button class="on" data-v="dash">Dashboard</button>
+  <button data-v="orders">Orders <span class="badge">2</span></button>
+  <button data-v="abandoned">Abandoned Checkout <span class="badge">3</span></button>
+  <button data-v="products">Products</button>
+  <button data-v="cats">Categories</button>
+  <button data-v="dash">Coupons</button><button data-v="dash">Reviews</button>
+  <button data-v="dash">Homepage</button><button data-v="dash">Appearance</button>
+  <button data-v="dash">Content</button><button data-v="dash">Settings</button>
+  <button data-v="dash">Web Tools</button><button data-v="dash">Team</button>
+ </nav>
+ <div class="foot">Dark mode (andhera mode) &nbsp;<span class="toggle" id="mode"><i></i></span></div>
+</aside>
+<main>
+<section class="view on" id="v-dash">
+ <div class="top"><div><h1>Good evening, Ali</h1><div class="sub">Here is how Tapkart is doing today. (aaj ki report)</div></div>
+ <div class="pill"><span class="live-dot"></span><span id="liveTxt">Live · 38 visitors now (abhi store par)</span></div></div>
+ <div class="grid">
+  <div class="card kpi" style="animation-delay:.02s"><small>Total Orders (kul order)</small><div class="num" data-count="28">0</div><span class="delta up">▲ 82% shipped</span></div>
+  <div class="card kpi" style="animation-delay:.08s"><small>Pending (confirm baaki)</small><div class="num" data-count="2" style="color:var(--amber)">0</div><span class="delta warn">Call karein</span></div>
+  <div class="card kpi" style="animation-delay:.14s"><small>Shipped (bhej diye)</small><div class="num" data-count="23" style="color:var(--green)">0</div><span class="delta up">1 confirmed</span></div>
+  <div class="card kpi" style="animation-delay:.2s"><small>Products (cheezein)</small><div class="num" data-count="32">0</div><span class="delta" style="color:var(--mut)">2 cancelled</span></div>
+
+  <div class="card span8" style="animation-delay:.26s">
+   <div style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px"><div><h3>Visitors vs Sales</h3><p>Conversion (visitor se order) · point par cursor le jayein</p></div>
+   <div class="filters" id="filters"><button data-f="today">Today</button><button data-f="yesterday">Yesterday</button><button class="on" data-f="7d">7 days</button><button data-f="30d">30 days</button><button data-f="all">All time</button></div></div>
+   <canvas id="chart" width="900" height="300"></canvas>
+   <div class="legend"><span><i class="dot" style="background:var(--blue)"></i>Visitors</span><span><i class="dot" style="background:var(--lime)"></i>Orders</span><span id="tip" style="margin-left:auto;font-weight:700;color:var(--txt)"></span></div>
+  </div>
+
+  <div class="card span4" style="animation-delay:.32s"><h3>Sales Goal (hadd)</h3><p>Shipped orders progress</p>
+   <div class="gauge"><svg width="190" height="120" viewBox="0 0 190 120"><path d="M15 110 A80 80 0 0 1 175 110" fill="none" stroke="rgba(140,190,255,.18)" stroke-width="15" stroke-linecap="round"/><path id="arc" d="M15 110 A80 80 0 0 1 175 110" fill="none" stroke="url(#g)" stroke-width="15" stroke-linecap="round" stroke-dasharray="252" stroke-dashoffset="252" style="transition:stroke-dashoffset 1.6s cubic-bezier(.2,.8,.2,1)"/><defs><linearGradient id="g"><stop offset="0" stop-color="#2f8cff"/><stop offset="1" stop-color="#a3e635"/></linearGradient></defs></svg>
+   <div class="big"><span data-count="82">0</span>%</div><small>23 of 28 shipped</small></div>
+   <div class="seg"><i style="background:var(--amber);width:0" data-w="7%"></i><i style="background:var(--blue);width:0" data-w="4%"></i><i style="background:var(--green);width:0" data-w="82%"></i><i style="background:var(--red);width:0" data-w="7%"></i></div>
+   <p>Pending 7% · Confirmed 4% · Shipped 82% · Cancelled 7%</p></div>
+
+  <div class="card span6" style="animation-delay:.38s"><h3>Traffic Sources (log kahan se aaye)</h3><p>Facebook ke teen naam mila kar aik</p>
+   <div class="bar-row"><span>Facebook</span><div class="track"><i data-w="72%" style="background:var(--blue)"></i></div><b>715 · 72%</b></div>
+   <div class="bar-row"><span>Direct / WhatsApp</span><div class="track"><i data-w="17%" style="background:var(--cyan)"></i></div><b>170 · 17%</b></div>
+   <div class="bar-row"><span>Instagram</span><div class="track"><i data-w="10%" style="background:var(--red)"></i></div><b>104 · 10%</b></div>
+   <div class="bar-row"><span>Other</span><div class="track"><i data-w="3%" style="background:var(--mut)"></i></div><b>6 · 1%</b></div></div>
+
+  <div class="card span6" style="animation-delay:.44s"><h3>Top Products (sab se zyada bikne wale)</h3><p>Platform split (kis jagah se order aaya)</p>
+   <table><tr><th>Product</th><th>Orders</th><th>Platform</th></tr>
+   <tr><td>Flexible Mobile Holder 360°</td><td><b>9</b></td><td>Facebook 7 · IG 2</td></tr>
+   <tr><td>Flip Spray Mop</td><td><b>6</b></td><td>Facebook 5 · Direct 1</td></tr>
+   <tr><td>Electric Water Heater Rod</td><td><b>5</b></td><td>Facebook 5</td></tr></table></div>
+
+  <div class="card span12" style="animation-delay:.5s"><h3>Packing Board (order tayyar karein)</h3><p>Card ko drag karke agle column mein chhorein — mobile par card tap karein</p>
+   <div class="board" id="board">
+    <div class="col" data-col="To pack"><h4>To pack <span>(pack karein)</span></h4>
+      <div class="job" draggable="true"><b>#110 · Mobile Holder</b><span class="amt">Rs.1,199</span><br>Karachi · COD<br><span class="chip" style="background:rgba(251,191,36,.18);color:var(--amber)">Pending</span></div>
+      <div class="job" draggable="true"><b>#109 · Heater Rod</b><span class="amt">Rs.1,199</span><br>Lahore · COD<br><span class="chip" style="background:rgba(251,191,36,.18);color:var(--amber)">Pending</span></div></div>
+    <div class="col" data-col="Packed"><h4>Packed <span>(tayyar)</span></h4>
+      <div class="job" draggable="true"><b>#108 · Flip Spray Mop</b><span class="amt">Rs.1,999</span><br>Rawalpindi · COD<br><span class="chip" style="background:rgba(47,140,255,.18);color:var(--blue)">Confirmed</span></div></div>
+    <div class="col" data-col="Shipped"><h4>Shipped <span>(bhej diya)</span></h4>
+      <div class="job" draggable="true"><b>#107 · Heater Rod</b><span class="amt">Rs.1,199</span><br>Multan · COD<br><span class="chip" style="background:rgba(52,211,153,.18);color:var(--green)">Shipped</span></div>
+      <div class="job" draggable="true"><b>#105 · Heater Rod</b><span class="amt">Rs.1,199</span><br>Faisalabad · COD<br><span class="chip" style="background:rgba(52,211,153,.18);color:var(--green)">Shipped</span></div></div>
+    <div class="col" data-col="Delivered"><h4>Delivered <span>(mil gaya)</span></h4><p style="padding:8px">Drop card here</p></div>
+   </div></div>
+ </div>
+</section>
+
+<section class="view" id="v-orders"><div class="top"><div><h1>Orders</h1><div class="sub">28 total · 2 pending · 23 shipped · 2 cancelled</div></div><div class="pill">Export CSV</div></div>
+ <div class="card"><table><tr><th>Order</th><th>Item</th><th>City</th><th>Total</th><th>Status</th></tr>
+ <tr><td>#110</td><td>Mobile Holder 360°</td><td>Karachi</td><td>Rs.1,199</td><td><span class="chip" style="background:rgba(251,191,36,.18);color:var(--amber)">Pending</span></td></tr>
+ <tr><td>#109</td><td>Heater Rod</td><td>Lahore</td><td>Rs.1,199</td><td><span class="chip" style="background:rgba(251,191,36,.18);color:var(--amber)">Pending</span></td></tr>
+ <tr><td>#108</td><td>Flip Spray Mop</td><td>Rawalpindi</td><td>Rs.1,999</td><td><span class="chip" style="background:rgba(47,140,255,.18);color:var(--blue)">Confirmed</span></td></tr>
+ <tr><td>#107</td><td>Heater Rod</td><td>Multan</td><td>Rs.1,199</td><td><span class="chip" style="background:rgba(52,211,153,.18);color:var(--green)">Shipped</span></td></tr></table></div></section>
+
+<section class="view" id="v-abandoned"><div class="top"><div><h1>Abandoned Checkout</h1><div class="sub">Order adhoora chhorne wale (WhatsApp karein)</div></div></div>
+ <div class="card"><p style="font-size:14px;color:var(--txt)">3 log checkout par ruk gaye — teeno Mobile Holder. WhatsApp message tayyar hai, aik tap par khulega.</p></div></section>
+
+<section class="view" id="v-products"><div class="top"><div><h1>Products</h1><div class="sub">32 / 32 live · price khud badlein, developer nahi chahiye</div></div><div class="pill">+ Add New Product</div></div>
+ <div class="card"><table><tr><th>Product</th><th>Category</th><th>Price</th><th>Stock</th></tr>
+ <tr><td>Windshield Crack Repair Kit</td><td>Car Accessories</td><td>Rs.1,499</td><td>In Stock</td></tr>
+ <tr><td>Flexible Mobile Holder 360°</td><td>Mobile Accessories</td><td>Rs.1,199</td><td>In Stock</td></tr>
+ <tr><td>Flip Spray Mop</td><td>Home &amp; Kitchen</td><td>Rs.1,999</td><td>In Stock</td></tr></table></div></section>
+
+<section class="view" id="v-cats"><div class="top"><div><h1>Categories</h1><div class="sub">Store ke hisse (nav mein dikhte hain)</div></div></div>
+ <div class="card"><table><tr><th>Category</th><th>Products</th><th>Visible</th></tr>
+ <tr><td>Car Accessories</td><td>5</td><td>Yes</td></tr><tr><td>Mobile Accessories</td><td>1</td><td>Yes</td></tr>
+ <tr><td>Health &amp; Beauty</td><td>7</td><td>Yes</td></tr><tr><td>Home &amp; Kitchen</td><td>19</td><td>Yes</td></tr></table></div></section>
+</main></div>
+<div class="toast" id="toast"></div>
+<script>
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+// count-up (video 1 style)
+$$('[data-count]').forEach(el=>{const end=+el.dataset.count,t0=performance.now();
+ const tick=t=>{const p=Math.min(1,(t-t0)/1400),e=1-Math.pow(1-p,3);el.textContent=Math.round(end*e);if(p<1)requestAnimationFrame(tick)};requestAnimationFrame(tick)});
+// bars + gauge
+setTimeout(()=>{$$('[data-w]').forEach(el=>el.style.width=el.dataset.w);$('#arc').style.strokeDashoffset=252*(1-.82)},250);
+// nav switch
+$('#nav').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
+ $$('#nav button').forEach(x=>x.classList.remove('on'));b.classList.add('on');
+ $$('.view').forEach(v=>v.classList.remove('on'));$('#v-'+b.dataset.v).classList.add('on');window.scrollTo({top:0,behavior:'smooth'})});
+// dark/light wipe (video 2 style)
+$('#mode').onclick=()=>{document.body.classList.toggle('light');draw(1)};
+// live ticker
+let visitors=38;setInterval(()=>{visitors=Math.max(24,visitors+Math.round(Math.random()*6-3));
+ $('#liveTxt').textContent='Live · '+visitors+' visitors now (abhi store par)'},2600);
+// chart morph + tooltip (video 1+3 style)
+const DATA={today:{v:[12,28,44,61,49,72,58],o:[0,1,1,2,1,2,1],l:['9am','11am','1pm','3pm','5pm','7pm','9pm']},
+ yesterday:{v:[40,90,160,240,190,300,476],o:[1,2,3,4,3,5,6],l:['Mon','Tue','Wed','Thu','Fri','Sat','Sun']},
+ '7d':{v:[46,120,284,210,476,320,194],o:[1,3,6,4,11,5,4],l:['Fri','Sat','Sun','Mon','Tue','Wed','Thu']},
+ '30d':{v:[80,140,110,220,180,300,260,420,340,476],o:[2,3,2,5,4,7,6,9,7,11],l:['W1','','W2','','W3','','W4','','','Today']},
+ all:{v:[20,60,120,200,320,480,715],o:[0,2,5,9,14,20,28],l:['Oct','','Nov','','Dec','','Now']}};
+let cur=DATA['7d'],from=cur,anim=1;
+const cv=$('#chart'),ctx=cv.getContext('2d');
+function smooth(pts){ctx.beginPath();ctx.moveTo(pts[0][0],pts[0][1]);
+ for(let i=0;i<pts.length-1;i++){const[x,y]=pts[i],[nx,ny]=pts[i+1],mx=(x+nx)/2;ctx.quadraticCurveTo(x,y,mx,(y+ny)/2);ctx.quadraticCurveTo(mx,(y+ny)/2,nx,ny)}}
+function draw(p){const W=cv.width,H=cv.height;ctx.clearRect(0,0,W,H);
+ const mix=a=>a.map((v,i)=>{const f=from[a===cur.v?'v':'o'];const fv=f[Math.min(i,f.length-1)]||0;return fv+(v-fv)*p});
+ const vs=mix(cur.v),os=mix(cur.o),max=Math.max(...cur.v)*1.15,omax=Math.max(...cur.o)*1.4;
+ const X=i=>50+i*(W-90)/(cur.v.length-1),Yv=v=>H-40-(v/max)*(H-80),Yo=v=>H-40-(v/omax)*(H-80);
+ ctx.strokeStyle='rgba(140,190,255,.12)';ctx.fillStyle=getComputedStyle(document.body).getPropertyValue('--mut');ctx.font='12px Inter';
+ for(let i=0;i<4;i++){const y=40+i*(H-80)/3;ctx.beginPath();ctx.moveTo(50,y);ctx.lineTo(W-40,y);ctx.stroke()}
+ cur.l.forEach((l,i)=>ctx.fillText(l,X(i)-12,H-14));
+ // visitors area
+ const vp=vs.map((v,i)=>[X(i),Yv(v)]);smooth(vp);ctx.lineTo(X(vs.length-1),H-40);ctx.lineTo(50,H-40);ctx.closePath();
+ const gr=ctx.createLinearGradient(0,0,0,H);gr.addColorStop(0,'rgba(47,140,255,.45)');gr.addColorStop(1,'rgba(47,140,255,0)');ctx.fillStyle=gr;ctx.fill();
+ smooth(vp);ctx.strokeStyle='#2f8cff';ctx.lineWidth=3;ctx.lineCap='round';ctx.stroke();
+ const op=os.map((v,i)=>[X(i),Yo(v)]);smooth(op);ctx.setLineDash([2,6]);ctx.strokeStyle='rgba(163,230,53,.55)';ctx.lineWidth=2;ctx.stroke();ctx.setLineDash([]);
+ smooth(op);ctx.strokeStyle='#a3e635';ctx.lineWidth=3;ctx.stroke();
+ op.forEach(([x,y])=>{ctx.beginPath();ctx.arc(x,y,4.5,0,7);ctx.fillStyle='#a3e635';ctx.fill();ctx.strokeStyle='#0a1a0a';ctx.lineWidth=2;ctx.stroke()});
+ cv._pts=vp}
+function animate(){const t0=performance.now();const step=t=>{anim=Math.min(1,(t-t0)/800);draw(1-Math.pow(1-anim,3));if(anim<1)requestAnimationFrame(step)};requestAnimationFrame(step)}
+draw(0);animate();
+$('#filters').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
+ $$('#filters button').forEach(x=>x.classList.remove('on'));b.classList.add('on');from=cur;cur=DATA[b.dataset.f];animate()});
+cv.addEventListener('mousemove',e=>{const r=cv.getBoundingClientRect(),x=(e.clientX-r.left)*(cv.width/r.width);
+ let best=0,bd=1e9;(cv._pts||[]).forEach((p,i)=>{const d=Math.abs(p[0]-x);if(d<bd){bd=d;best=i}});
+ $('#tip').textContent=cur.l[best]+' · '+cur.v[best]+' visitors · '+cur.o[best]+' orders';draw(1);
+ const[x2,y2]=cv._pts[best];ctx.beginPath();ctx.arc(x2,y2,7,0,7);ctx.strokeStyle='#fff';ctx.lineWidth=2.5;ctx.stroke()});
+cv.addEventListener('mouseleave',()=>{$('#tip').textContent='';draw(1)});
+// packing board drag (video 3 style) + tap-to-move mobile
+let dragEl=null;
+function toast(msg){const t=$('#toast');t.textContent=msg;t.classList.add('show');clearTimeout(t._h);t._h=setTimeout(()=>t.classList.remove('show'),2400)}
+$$('.job').forEach(j=>{
+ j.addEventListener('dragstart',()=>{dragEl=j;j.classList.add('drag')});
+ j.addEventListener('dragend',()=>{j.classList.remove('drag');$$('.col').forEach(c=>c.classList.remove('over'))});
+ j.addEventListener('click',()=>{const cols=$$('.col'),i=cols.indexOf(j.parentElement);
+   if(i<cols.length-1){cols[i+1].appendChild(j);toast('Moved to '+cols[i+1].dataset.col+' ✓')}})});
+$$('.col').forEach(c=>{
+ c.addEventListener('dragover',e=>{e.preventDefault();c.classList.add('over')});
+ c.addEventListener('dragleave',()=>c.classList.remove('over'));
+ c.addEventListener('drop',e=>{e.preventDefault();c.classList.remove('over');
+   if(dragEl&&dragEl.parentElement!==c){c.appendChild(dragEl);toast('Moved to '+c.dataset.col+' ✓')}})});
+</script></body></html>
