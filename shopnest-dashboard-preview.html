@@ -1,216 +1,604 @@
 <!DOCTYPE html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>ShopNest Dashboard — Live Preview</title>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ShopNest Admin — Preview</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
-*{box-sizing:border-box;margin:0;font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
-:root{--bg:#050b14;--glass:rgba(16,28,44,.72);--glass2:rgba(255,255,255,.045);--line:rgba(140,190,255,.14);--txt:#eef5ff;--mut:#8fa6bf;--blue:#2f8cff;--cyan:#22d3ee;--green:#34d399;--lime:#a3e635;--amber:#fbbf24;--red:#fb7185;--orange:#fb923c}
-body{background:radial-gradient(900px 600px at 85% -10%,rgba(251,146,60,.55),transparent 60%),radial-gradient(1000px 700px at -10% 110%,rgba(34,211,238,.35),transparent 60%),radial-gradient(800px 500px at 40% 0,rgba(47,140,255,.25),transparent 60%),var(--bg);color:var(--txt);min-height:100vh;overflow-x:hidden;transition:background .6s,color .6s}
-body.light{--bg:#eef3ea;--glass:rgba(255,255,255,.78);--glass2:rgba(20,60,40,.05);--line:rgba(20,80,50,.14);--txt:#12241a;--mut:#5c7264}
-.orb{position:fixed;right:-70px;top:-90px;width:280px;height:280px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#ffd9a0,#fb923c 55%,#ea580c);filter:blur(2px);opacity:.9;animation:float 7s ease-in-out infinite;pointer-events:none}
-@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(18px)}}
-.app{display:flex;gap:18px;padding:18px;max-width:1440px;margin:auto;position:relative}
-.side{width:228px;flex:0 0 228px;background:linear-gradient(180deg,rgba(18,52,110,.92),rgba(8,24,52,.92));border:1px solid var(--line);border-radius:22px;padding:18px 12px;backdrop-filter:blur(18px);box-shadow:0 24px 60px rgba(0,0,0,.45),inset 0 1px 0 rgba(255,255,255,.15);height:calc(100vh - 36px);position:sticky;top:18px;color:#eaf3ff}
-.logo{display:flex;gap:10px;align-items:center;padding:4px 8px 16px}.logo b{font-size:19px}.logo span{color:var(--lime)}
-.mark{width:34px;height:34px;border-radius:11px;background:linear-gradient(135deg,var(--blue),var(--cyan));display:grid;place-items:center;font-weight:900;box-shadow:0 8px 22px rgba(47,140,255,.5)}
-.search{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.12);border-radius:12px;padding:9px 11px;color:#b9cee8;font-size:13px;margin-bottom:14px}
-.nav{display:grid;gap:4px}.nav button{all:unset;cursor:pointer;display:flex;justify-content:space-between;align-items:center;padding:10px 12px;border-radius:12px;color:#c7d9f2;font-size:14px;transition:.25s}
-.nav button:hover{background:rgba(255,255,255,.09);transform:translateX(3px)}
-.nav button.on{background:linear-gradient(90deg,var(--blue),#1d6fe0);color:#fff;box-shadow:0 10px 24px rgba(47,140,255,.45)}
-.badge{background:var(--amber);color:#231600;font-size:11px;font-weight:800;border-radius:99px;padding:2px 8px}
-.side .foot{position:absolute;bottom:16px;left:12px;right:12px;font-size:12px;color:#b9cee8}
-.toggle{width:44px;height:24px;border-radius:99px;background:rgba(255,255,255,.18);position:relative;cursor:pointer;display:inline-block;vertical-align:middle}
-.toggle i{position:absolute;left:3px;top:3px;width:18px;height:18px;border-radius:50%;background:var(--lime);transition:.35s cubic-bezier(.6,0,.2,1.4)}
-body.light .toggle i{left:23px;background:#fff}
-main{flex:1;min-width:0}
-.top{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:14px}
-h1{font-size:27px;letter-spacing:-.02em}.sub{color:var(--mut);font-size:13px;margin-top:3px}
-.pill{background:var(--glass);border:1px solid var(--line);border-radius:99px;padding:8px 14px;font-size:13px;backdrop-filter:blur(14px)}
-.live-dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--lime);margin-right:7px;animation:pulse 1.6s infinite}
-@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(163,230,53,.6)}100%{box-shadow:0 0 0 10px rgba(163,230,53,0)}}
-.grid{display:grid;grid-template-columns:repeat(12,1fr);gap:14px}
-.card{background:var(--glass);border:1px solid var(--line);border-radius:20px;padding:18px;backdrop-filter:blur(18px);box-shadow:0 18px 44px rgba(0,0,0,.35),inset 0 1px 0 rgba(255,255,255,.08);opacity:0;transform:translateY(18px);animation:rise .7s cubic-bezier(.2,.8,.2,1) forwards;transition:transform .3s,box-shadow .3s}
-.card:hover{transform:translateY(-3px);box-shadow:0 26px 54px rgba(0,0,0,.42)}
-@keyframes rise{to{opacity:1;transform:none}}
-.kpi{grid-column:span 3}.kpi small{color:var(--mut);font-size:12px}.kpi .num{font-size:34px;font-weight:800;letter-spacing:-.03em;margin:6px 0 2px}
-.delta{font-size:12px;font-weight:700}.up{color:var(--green)}.warn{color:var(--amber)}
-.span8{grid-column:span 8}.span4{grid-column:span 4}.span12{grid-column:span 12}.span6{grid-column:span 6}
-.card h3{font-size:15px;margin-bottom:4px}.card p{color:var(--mut);font-size:12px}
-.filters{display:flex;gap:6px;flex-wrap:wrap}.filters button{all:unset;cursor:pointer;padding:7px 13px;border-radius:99px;background:var(--glass2);border:1px solid var(--line);font-size:12px;transition:.25s}
-.filters button.on{background:var(--blue);color:#fff;box-shadow:0 8px 20px rgba(47,140,255,.45)}
-canvas{width:100%;height:250px;display:block}
-.legend{display:flex;gap:16px;font-size:12px;color:var(--mut)}.dot{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:6px}
-.seg{display:flex;gap:6px;margin:14px 0 6px}.seg i{height:12px;border-radius:99px;transition:width 1.2s cubic-bezier(.2,.8,.2,1)}
-.bar-row{display:grid;grid-template-columns:110px 1fr 64px;gap:10px;align-items:center;font-size:13px;margin:11px 0}
-.track{height:9px;background:var(--glass2);border-radius:99px;overflow:hidden}.track i{display:block;height:100%;width:0;border-radius:99px;transition:width 1.2s cubic-bezier(.2,.8,.2,1)}
-.board{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:14px}
-.col{background:var(--glass2);border:1px dashed var(--line);border-radius:16px;padding:12px;min-height:190px;transition:.25s}
-.col.over{border-color:var(--lime);background:rgba(163,230,53,.08);transform:scale(1.015)}
-.col h4{font-size:13px;margin-bottom:10px}.col h4 span{color:var(--mut);font-weight:500}
-.job{background:linear-gradient(160deg,rgba(255,255,255,.10),rgba(255,255,255,.03));border:1px solid var(--line);border-radius:14px;padding:11px;margin-bottom:9px;cursor:grab;font-size:12px;transition:.25s;user-select:none}
-body.light .job{background:#fff}
-.job:hover{transform:translateY(-2px) rotate(-.4deg)}.job:active{cursor:grabbing}.job.drag{opacity:.45;transform:rotate(2deg) scale(1.03)}
-.job b{font-size:13px}.job .amt{float:right;font-weight:800}
-.chip{display:inline-block;padding:2px 8px;border-radius:99px;font-size:11px;font-weight:700;margin-top:7px}
-table{width:100%;border-collapse:collapse;font-size:13px;margin-top:10px}td,th{padding:10px 8px;border-bottom:1px solid var(--line);text-align:left}th{color:var(--mut);font-size:11px;text-transform:uppercase;letter-spacing:.06em}
-.view{display:none}.view.on{display:block;animation:fade .45s ease}@keyframes fade{from{opacity:0;transform:translateY(10px)}to{opacity:1}}
-.toast{position:fixed;bottom:22px;left:50%;transform:translate(-50%,80px);background:#0b1f16;color:#d9f99d;border:1px solid rgba(163,230,53,.4);padding:12px 20px;border-radius:99px;font-size:13px;transition:.45s cubic-bezier(.2,.8,.2,1.2);z-index:9;box-shadow:0 18px 40px rgba(0,0,0,.5)}
-.toast.show{transform:translate(-50%,0)}
-.gauge{display:grid;place-items:center;padding:8px}.gauge .big{font-size:40px;font-weight:800;margin-top:-64px}.gauge small{color:var(--mut)}
-@media(max-width:900px){.app{flex-direction:column;padding:12px}.side{width:100%;flex:none;height:auto;position:static}.nav{display:flex;overflow-x:auto;padding-bottom:4px}.nav button{white-space:nowrap}.side .foot{position:static;margin-top:10px}.kpi{grid-column:span 6}.span8,.span4,.span6{grid-column:span 12}.board{grid-template-columns:1fr 1fr}}
-</style></head><body>
-<div class="orb"></div>
+:root{
+  --bg:#0b0d12; --panel:#11141b; --panel2:#151924; --line:rgba(255,255,255,.07);
+  --text:#e8eaf0; --muted:#8b91a3; --faint:#5c6274;
+  --accent:#4f7cff; --accent-soft:rgba(79,124,255,.12);
+  --good:#3fb97c; --warn:#d9a13b; --bad:#d95f5f;
+  --radius:14px; --ease:cubic-bezier(.22,1,.36,1);
+}
+body.light{
+  --bg:#f4f5f7; --panel:#ffffff; --panel2:#f7f8fa; --line:rgba(16,20,32,.08);
+  --text:#161a24; --muted:#646b7d; --faint:#9aa0b0; --accent-soft:rgba(79,124,255,.09);
+}
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:'Inter',system-ui,sans-serif;background:var(--bg);color:var(--text);font-size:13.5px;line-height:1.5;-webkit-font-smoothing:antialiased;transition:background .45s var(--ease),color .45s var(--ease);font-variant-numeric:tabular-nums}
+.app{display:flex;min-height:100vh;max-width:1440px;margin:0 auto}
+.sidebar{width:216px;flex-shrink:0;padding:26px 16px;display:flex;flex-direction:column;gap:2px;border-right:1px solid var(--line);position:sticky;top:0;height:100vh;transition:border-color .45s var(--ease)}
+.logo{display:flex;align-items:center;gap:9px;padding:2px 10px 22px}
+.logo-mark{width:26px;height:26px;border-radius:7px;background:var(--accent);display:grid;place-items:center;color:#fff;flex-shrink:0}
+.logo b{font-size:14.5px;font-weight:600;letter-spacing:-.01em}
+.logo span{color:var(--muted);font-weight:400}
+.nav-label{font-size:10.5px;font-weight:600;letter-spacing:.09em;text-transform:uppercase;color:var(--faint);padding:16px 10px 6px}
+.nav-item{display:flex;align-items:center;gap:10px;padding:7px 10px;border-radius:8px;cursor:pointer;color:var(--muted);font-weight:500;user-select:none;transition:background .2s var(--ease),color .2s var(--ease)}
+.nav-item svg{flex-shrink:0;opacity:.75}
+.nav-item:hover{color:var(--text);background:var(--panel2)}
+.nav-item.active{color:var(--text);background:var(--panel2)}
+.nav-item.active svg{opacity:1;color:var(--accent)}
+.nav-badge{margin-left:auto;font-size:11px;font-weight:600;color:var(--muted);background:var(--panel2);border:1px solid var(--line);padding:0 7px;border-radius:20px;line-height:18px}
+.nav-item.active .nav-badge{color:var(--accent);border-color:transparent;background:var(--accent-soft)}
+.side-foot{margin-top:auto;padding-top:18px}
+.theme-btn{display:flex;align-items:center;gap:10px;width:100%;padding:7px 10px;border-radius:8px;background:none;border:1px solid var(--line);color:var(--muted);font:inherit;font-weight:500;cursor:pointer;transition:color .2s}
+.theme-btn:hover{color:var(--text)}
+.main{flex:1;min-width:0;padding:30px 36px 48px;position:relative}
+.orb{position:absolute;top:-90px;right:-60px;width:300px;height:300px;border-radius:50%;background:radial-gradient(circle at 35% 35%,rgba(255,138,61,.5),rgba(255,90,31,.14) 55%,transparent 72%);filter:blur(6px);pointer-events:none;opacity:.55;animation:orbFloat 14s ease-in-out infinite alternate}
+@keyframes orbFloat{from{transform:translate(0,0)}to{transform:translate(-26px,20px)}}
+.topbar{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;margin-bottom:26px;position:relative;flex-wrap:wrap}
+.topbar h1{font-size:20px;font-weight:600;letter-spacing:-.02em}
+.topbar p{color:var(--muted);font-size:12.5px;margin-top:2px}
+.live{display:inline-flex;align-items:center;gap:7px;color:var(--muted);font-size:12.5px;font-weight:500}
+.live-dot{width:7px;height:7px;border-radius:50%;background:var(--good);position:relative}
+.live-dot::after{content:'';position:absolute;inset:-4px;border-radius:50%;border:1px solid var(--good);opacity:.5;animation:pulse 2.4s var(--ease) infinite}
+@keyframes pulse{0%{transform:scale(.5);opacity:.6}70%,100%{transform:scale(1.15);opacity:0}}
+.view{display:none}
+.view.on{display:block;animation:viewIn .5s var(--ease) both}
+@keyframes viewIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.rise{opacity:0;transform:translateY(10px)}
+.rise.in{opacity:1;transform:none;transition:opacity .7s var(--ease),transform .7s var(--ease)}
+.grid{display:grid;gap:16px}
+.kpis{grid-template-columns:repeat(4,1fr);margin-bottom:16px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:20px;transition:background .45s var(--ease),border-color .45s var(--ease)}
+.kpi-label{color:var(--muted);font-size:12px;font-weight:500}
+.kpi-label .hint{color:var(--faint);font-size:11px;font-weight:400}
+.kpi-num{font-size:30px;font-weight:600;letter-spacing:-.03em;margin:8px 0 2px;line-height:1.1}
+.kpi-sub{color:var(--faint);font-size:12px}
+.kpi-sub b{font-weight:600}
+.up{color:var(--good)} .amber{color:var(--warn)}
+.spark{margin-top:12px;display:block}
+.spark path{fill:none;stroke:var(--accent);stroke-width:1.6;stroke-linecap:round}
+.spark .area{fill:var(--accent-soft);stroke:none}
+.cols{grid-template-columns:1.9fr 1fr;margin-bottom:16px}
+.card-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:6px;flex-wrap:wrap}
+.card-head h3{font-size:13.5px;font-weight:600;letter-spacing:-.01em}
+.card-head .hint{color:var(--faint);font-size:11.5px;font-weight:400}
+.filters{display:flex;background:var(--panel2);border:1px solid var(--line);border-radius:9px;padding:3px;gap:2px}
+.filters button{border:0;background:none;color:var(--muted);font:inherit;font-size:12px;font-weight:500;padding:4px 11px;border-radius:6px;cursor:pointer;transition:background .25s var(--ease),color .25s}
+.filters button:hover{color:var(--text)}
+.filters button.active{background:var(--panel);color:var(--text);box-shadow:0 1px 3px rgba(0,0,0,.18)}
+body.light .filters button.active{box-shadow:0 1px 3px rgba(16,20,32,.12)}
+.legend{display:flex;gap:18px;color:var(--muted);font-size:12px;margin:10px 0 2px;flex-wrap:wrap}
+.legend i{display:inline-block;width:14px;height:2px;border-radius:2px;vertical-align:middle;margin-right:6px}
+.legend b{color:var(--text)}
+.chart-wrap{position:relative;margin-top:8px}
+.chart-wrap svg{width:100%;height:auto;display:block}
+.tooltip{position:absolute;pointer-events:none;background:var(--panel2);border:1px solid var(--line);border-radius:9px;padding:8px 11px;font-size:12px;opacity:0;transform:translate(-50%,-6px);transition:opacity .18s var(--ease),transform .18s var(--ease);white-space:nowrap;z-index:5;box-shadow:0 8px 24px rgba(0,0,0,.25)}
+.tooltip.show{opacity:1;transform:translate(-50%,-12px)}
+.tooltip .t-date{color:var(--faint);font-size:11px;margin-bottom:2px}
+.gauge-wrap{display:flex;align-items:center;gap:18px;margin-top:14px}
+.gauge{position:relative;width:104px;height:104px;flex-shrink:0}
+.gauge svg{transform:rotate(-90deg)}
+.gauge .track{fill:none;stroke:var(--panel2);stroke-width:8}
+.gauge .arc{fill:none;stroke:var(--good);stroke-width:8;stroke-linecap:round}
+.gauge-num{position:absolute;inset:0;display:grid;place-items:center;font-size:21px;font-weight:600;letter-spacing:-.02em}
+.status-rows{flex:1;display:flex;flex-direction:column;gap:11px;min-width:0}
+.srow{display:grid;grid-template-columns:74px 1fr 34px;align-items:center;gap:10px;font-size:12px}
+.srow .sname{color:var(--muted);font-weight:500}
+.srow .sval{text-align:right;font-weight:600}
+.bar{height:5px;border-radius:3px;background:var(--panel2);overflow:hidden}
+.bar i{display:block;height:100%;width:0;border-radius:3px;transition:width 1.15s var(--ease)}
+.seg{display:flex;height:7px;border-radius:4px;overflow:hidden;gap:2px;margin-top:20px}
+.seg i{display:block;height:100%;width:0;transition:width 1.15s var(--ease)}
+.seg-legend{display:flex;gap:14px;flex-wrap:wrap;margin-top:9px;color:var(--muted);font-size:11.5px}
+.seg-legend i{display:inline-block;width:7px;height:7px;border-radius:2px;margin-right:5px}
+.trow{display:grid;grid-template-columns:118px 1fr 76px;align-items:center;gap:12px;padding:9px 0;border-bottom:1px solid var(--line);font-size:12.5px}
+.trow:last-child{border-bottom:0}
+.trow .tname{font-weight:500}
+.trow .tval{text-align:right;color:var(--muted)}
+.trow .tval b{color:var(--text);font-weight:600}
+.prow{display:flex;align-items:center;gap:12px;padding:11px 0;border-bottom:1px solid var(--line)}
+.prow:last-child{border-bottom:0}
+.thumb{width:38px;height:38px;border-radius:9px;background:var(--panel2);border:1px solid var(--line);display:grid;place-items:center;color:var(--faint);flex-shrink:0}
+.prow .pname{font-weight:500;font-size:13px}
+.prow .psplit{color:var(--faint);font-size:11.5px;margin-top:1px}
+.prow .porders{margin-left:auto;text-align:right}
+.prow .porders b{font-size:15px;font-weight:600}
+.prow .porders span{display:block;color:var(--faint);font-size:11px}
+table{width:100%;border-collapse:collapse;font-size:13px}
+th{text-align:left;color:var(--faint);font-size:11px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;padding:10px 12px;border-bottom:1px solid var(--line)}
+td{padding:12px;border-bottom:1px solid var(--line);vertical-align:middle}
+tr:last-child td{border-bottom:0}
+tbody tr{transition:background .18s}
+tbody tr:hover{background:var(--panel2)}
+.chip{display:inline-flex;align-items:center;gap:6px;font-size:11.5px;font-weight:600;padding:2px 9px;border-radius:20px}
+.chip i{width:6px;height:6px;border-radius:50%;background:currentColor}
+.chip.shipped{color:var(--good);background:rgba(63,185,124,.1)}
+.chip.pending{color:var(--warn);background:rgba(217,161,59,.1)}
+.chip.confirmed{color:var(--accent);background:var(--accent-soft)}
+.muted{color:var(--muted)} .small{font-size:12px}
+.board{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.col{background:var(--panel2);border:1px solid var(--line);border-radius:var(--radius);padding:14px;min-height:220px;transition:border-color .2s,background .2s}
+.col.over{border-color:var(--accent);background:var(--accent-soft)}
+.col h4{font-size:12px;font-weight:600;display:flex;justify-content:space-between;margin-bottom:12px}
+.col h4 span{color:var(--faint);font-weight:500}
+.bcard{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:12px;margin-bottom:10px;cursor:grab;transition:box-shadow .2s,transform .2s,opacity .2s}
+.bcard:hover{transform:translateY(-1px);box-shadow:0 6px 18px rgba(0,0,0,.16)}
+.bcard.dragging{opacity:.4;cursor:grabbing}
+.bcard .bid{font-weight:600;font-size:12.5px}
+.bcard .bitem{color:var(--muted);font-size:12px;margin-top:2px}
+.bcard .bfoot{display:flex;justify-content:space-between;margin-top:9px;font-size:12px}
+.bcard .bfoot b{font-weight:600}
+.toast{position:fixed;bottom:26px;left:50%;transform:translate(-50%,16px);opacity:0;pointer-events:none;background:var(--panel2);border:1px solid var(--line);color:var(--text);padding:10px 18px;border-radius:10px;font-size:13px;font-weight:500;z-index:50;box-shadow:0 12px 32px rgba(0,0,0,.3);transition:opacity .35s var(--ease),transform .35s var(--ease)}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+.note{color:var(--faint);font-size:12px;margin-top:22px;position:relative}
+@media(max-width:1020px){.kpis{grid-template-columns:repeat(2,1fr)}.cols{grid-template-columns:1fr}.board{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:720px){
+  .app{flex-direction:column}
+  .sidebar{width:100%;height:auto;position:static;flex-direction:row;align-items:center;overflow-x:auto;padding:14px 16px;border-right:0;border-bottom:1px solid var(--line);scrollbar-width:none}
+  .sidebar::-webkit-scrollbar{display:none}
+  .logo{padding:0 8px 0 0}.nav-label{display:none}
+  .nav-item{white-space:nowrap;padding:6px 11px}.nav-badge{display:none}
+  .side-foot{margin:0 0 0 auto;padding:0}.theme-btn{width:auto}.theme-btn span{display:none}
+  .main{padding:22px 16px 40px}.board{grid-template-columns:1fr 1fr}
+  .gauge-wrap{flex-direction:column;align-items:flex-start}.status-rows{width:100%}
+  th:nth-child(3),td:nth-child(3){display:none}
+}
+</style>
+</head>
+<body>
 <div class="app">
-<aside class="side">
- <div class="logo"><div class="mark">S</div><div><b>Shop<span>Nest</span></b><div style="font-size:11px;color:#9fb8d8">Tapkart · Owner</div></div></div>
- <div class="search">Search (talaash karein)…</div>
- <nav class="nav" id="nav">
-  <button class="on" data-v="dash">Dashboard</button>
-  <button data-v="orders">Orders <span class="badge">2</span></button>
-  <button data-v="abandoned">Abandoned Checkout <span class="badge">3</span></button>
-  <button data-v="products">Products</button>
-  <button data-v="cats">Categories</button>
-  <button data-v="dash">Coupons</button><button data-v="dash">Reviews</button>
-  <button data-v="dash">Homepage</button><button data-v="dash">Appearance</button>
-  <button data-v="dash">Content</button><button data-v="dash">Settings</button>
-  <button data-v="dash">Web Tools</button><button data-v="dash">Team</button>
- </nav>
- <div class="foot">Dark mode (andhera mode) &nbsp;<span class="toggle" id="mode"><i></i></span></div>
-</aside>
-<main>
-<section class="view on" id="v-dash">
- <div class="top"><div><h1>Good evening, Ali</h1><div class="sub">Here is how Tapkart is doing today. (aaj ki report)</div></div>
- <div class="pill"><span class="live-dot"></span><span id="liveTxt">Live · 38 visitors now (abhi store par)</span></div></div>
- <div class="grid">
-  <div class="card kpi" style="animation-delay:.02s"><small>Total Orders (kul order)</small><div class="num" data-count="28">0</div><span class="delta up">▲ 82% shipped</span></div>
-  <div class="card kpi" style="animation-delay:.08s"><small>Pending (confirm baaki)</small><div class="num" data-count="2" style="color:var(--amber)">0</div><span class="delta warn">Call karein</span></div>
-  <div class="card kpi" style="animation-delay:.14s"><small>Shipped (bhej diye)</small><div class="num" data-count="23" style="color:var(--green)">0</div><span class="delta up">1 confirmed</span></div>
-  <div class="card kpi" style="animation-delay:.2s"><small>Products (cheezein)</small><div class="num" data-count="32">0</div><span class="delta" style="color:var(--mut)">2 cancelled</span></div>
+  <aside class="sidebar">
+    <div class="logo">
+      <div class="logo-mark"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><path d="M3 6h18"/><path d="M16 10a4 4 0 0 1-8 0"/></svg></div>
+      <b>ShopNest <span>Admin</span></b>
+    </div>
+    <div class="nav-label">Store</div>
+    <div class="nav-item active" data-view="dashboard"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="3" y="3" width="7" height="9" rx="1.5"/><rect x="14" y="3" width="7" height="5" rx="1.5"/><rect x="14" y="12" width="7" height="9" rx="1.5"/><rect x="3" y="16" width="7" height="5" rx="1.5"/></svg>Dashboard</div>
+    <div class="nav-item" data-view="orders"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/><path d="m3.3 7 8.7 5 8.7-5"/><path d="M12 22V12"/></svg>Orders<span class="nav-badge">2</span></div>
+    <div class="nav-item" data-view="abandoned"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="21" r="1"/><circle cx="19" cy="21" r="1"/><path d="M2.05 2.05h2l2.66 12.42a2 2 0 0 0 2 1.58h9.78a2 2 0 0 0 1.95-1.57l1.65-7.43H5.12"/></svg>Abandoned Checkout<span class="nav-badge">3</span></div>
+    <div class="nav-item" data-view="products"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20.38 3.46 16 2a4 4 0 0 1-8 0L3.62 3.46a2 2 0 0 0-1.34 1.34L2 8.38a4 4 0 0 0 0 7.24l.62 3.92a2 2 0 0 0 1.34 1.34L8 22a4 4 0 0 0 8 0l3.92-.62a2 2 0 0 0 1.34-1.34l.62-3.92a4 4 0 0 0 0-7.24l-.62-3.92a2 2 0 0 0-1.34-1.34z"/><path d="m7.5 4.27 9 5.15"/></svg>Products</div>
+    <div class="nav-item" data-view="categories"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/></svg>Categories</div>
+    <div class="nav-label">Content</div>
+    <div class="nav-item" data-view="dashboard"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 22h16a2 2 0 0 0 2-2V4a2 2 0 0 0-2-2H8L4 6v14a2 2 0 0 0 2 2z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/><path d="M10 13H8M16 13h-2M16 17H8"/></svg>Blog<span class="nav-badge">20</span></div>
+    <div class="nav-item" data-view="dashboard"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12.586 2.586A2 2 0 0 0 11.172 2H4a2 2 0 0 0-2 2v7.172a2 2 0 0 0 .586 1.414l8.704 8.704a2.426 2.426 0 0 0 3.42 0l6.58-6.58a2.426 2.426 0 0 0 0-3.42z"/><circle cx="7.5" cy="7.5" r=".5" fill="currentColor"/></svg>Coupons</div>
+    <div class="nav-item" data-view="dashboard"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>Reviews</div>
+    <div class="nav-label">System</div>
+    <div class="nav-item" data-view="dashboard"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M4.9 4.9l2.2 2.2M16.9 16.9l2.2 2.2M2 12h3M19 12h3M4.9 19.1l2.2-2.2M16.9 7.1l2.2-2.2"/></svg>Settings</div>
+    <div class="nav-item" data-view="dashboard"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>Team</div>
+    <div class="side-foot">
+      <button class="theme-btn" id="themeBtn">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
+        <span id="themeLabel">Light mode</span>
+      </button>
+    </div>
+  </aside>
 
-  <div class="card span8" style="animation-delay:.26s">
-   <div style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px"><div><h3>Visitors vs Sales</h3><p>Conversion (visitor se order) · point par cursor le jayein</p></div>
-   <div class="filters" id="filters"><button data-f="today">Today</button><button data-f="yesterday">Yesterday</button><button class="on" data-f="7d">7 days</button><button data-f="30d">30 days</button><button data-f="all">All time</button></div></div>
-   <canvas id="chart" width="900" height="300"></canvas>
-   <div class="legend"><span><i class="dot" style="background:var(--blue)"></i>Visitors</span><span><i class="dot" style="background:var(--lime)"></i>Orders</span><span id="tip" style="margin-left:auto;font-weight:700;color:var(--txt)"></span></div>
-  </div>
+  <main class="main">
+    <div class="orb"></div>
 
-  <div class="card span4" style="animation-delay:.32s"><h3>Sales Goal (hadd)</h3><p>Shipped orders progress</p>
-   <div class="gauge"><svg width="190" height="120" viewBox="0 0 190 120"><path d="M15 110 A80 80 0 0 1 175 110" fill="none" stroke="rgba(140,190,255,.18)" stroke-width="15" stroke-linecap="round"/><path id="arc" d="M15 110 A80 80 0 0 1 175 110" fill="none" stroke="url(#g)" stroke-width="15" stroke-linecap="round" stroke-dasharray="252" stroke-dashoffset="252" style="transition:stroke-dashoffset 1.6s cubic-bezier(.2,.8,.2,1)"/><defs><linearGradient id="g"><stop offset="0" stop-color="#2f8cff"/><stop offset="1" stop-color="#a3e635"/></linearGradient></defs></svg>
-   <div class="big"><span data-count="82">0</span>%</div><small>23 of 28 shipped</small></div>
-   <div class="seg"><i style="background:var(--amber);width:0" data-w="7%"></i><i style="background:var(--blue);width:0" data-w="4%"></i><i style="background:var(--green);width:0" data-w="82%"></i><i style="background:var(--red);width:0" data-w="7%"></i></div>
-   <p>Pending 7% · Confirmed 4% · Shipped 82% · Cancelled 7%</p></div>
+    <section class="view on" id="view-dashboard">
+      <div class="topbar">
+        <div><h1>Tapkart</h1><p>Thursday, 24 December 2026</p></div>
+        <div class="live"><span class="live-dot"></span><span><b id="liveVisitors">194</b> visitors today</span></div>
+      </div>
 
-  <div class="card span6" style="animation-delay:.38s"><h3>Traffic Sources (log kahan se aaye)</h3><p>Facebook ke teen naam mila kar aik</p>
-   <div class="bar-row"><span>Facebook</span><div class="track"><i data-w="72%" style="background:var(--blue)"></i></div><b>715 · 72%</b></div>
-   <div class="bar-row"><span>Direct / WhatsApp</span><div class="track"><i data-w="17%" style="background:var(--cyan)"></i></div><b>170 · 17%</b></div>
-   <div class="bar-row"><span>Instagram</span><div class="track"><i data-w="10%" style="background:var(--red)"></i></div><b>104 · 10%</b></div>
-   <div class="bar-row"><span>Other</span><div class="track"><i data-w="3%" style="background:var(--mut)"></i></div><b>6 · 1%</b></div></div>
+      <div class="grid kpis">
+        <div class="card rise">
+          <div class="kpi-label">Total orders</div>
+          <div class="kpi-num" data-count="28">0</div>
+          <div class="kpi-sub"><b class="up">+4 today</b> · all time</div>
+          <svg class="spark" width="100%" height="30" viewBox="0 0 160 30" preserveAspectRatio="none"><path class="area" d="M0,26 L27,24 L53,18 L80,20 L107,11 L133,13 L160,5 L160,30 L0,30 Z"/><path d="M0,26 L27,24 L53,18 L80,20 L107,11 L133,13 L160,5"/></svg>
+        </div>
+        <div class="card rise">
+          <div class="kpi-label">Pending <span class="hint">(confirm baaki)</span></div>
+          <div class="kpi-num" data-count="2">0</div>
+          <div class="kpi-sub"><b class="amber">Call karein</b> · sab se purana 5h</div>
+          <svg class="spark" width="100%" height="30" viewBox="0 0 160 30" preserveAspectRatio="none"><path class="area" d="M0,14 L27,18 L53,10 L80,16 L107,20 L133,22 L160,24 L160,30 L0,30 Z"/><path d="M0,14 L27,18 L53,10 L80,16 L107,20 L133,22 L160,24" style="stroke:var(--warn)"/></svg>
+        </div>
+        <div class="card rise">
+          <div class="kpi-label">Revenue <span class="hint">(delivered)</span></div>
+          <div class="kpi-num">Rs. <span data-count="0">0</span></div>
+          <div class="kpi-sub">23 shipped · delivery baaki</div>
+          <svg class="spark" width="100%" height="30" viewBox="0 0 160 30" preserveAspectRatio="none"><path class="area" d="M0,27 L40,27 L80,25 L120,26 L160,24 L160,30 L0,30 Z"/><path d="M0,27 L40,27 L80,25 L120,26 L160,24" style="stroke:var(--good)"/></svg>
+        </div>
+        <div class="card rise">
+          <div class="kpi-label">Products</div>
+          <div class="kpi-num" data-count="32">0</div>
+          <div class="kpi-sub">4 categories · sab live</div>
+          <svg class="spark" width="100%" height="30" viewBox="0 0 160 30" preserveAspectRatio="none"><path class="area" d="M0,22 L27,20 L53,21 L80,16 L107,15 L133,12 L160,10 L160,30 L0,30 Z"/><path d="M0,22 L27,20 L53,21 L80,16 L107,15 L133,12 L160,10"/></svg>
+        </div>
+      </div>
 
-  <div class="card span6" style="animation-delay:.44s"><h3>Top Products (sab se zyada bikne wale)</h3><p>Platform split (kis jagah se order aaya)</p>
-   <table><tr><th>Product</th><th>Orders</th><th>Platform</th></tr>
-   <tr><td>Flexible Mobile Holder 360°</td><td><b>9</b></td><td>Facebook 7 · IG 2</td></tr>
-   <tr><td>Flip Spray Mop</td><td><b>6</b></td><td>Facebook 5 · Direct 1</td></tr>
-   <tr><td>Electric Water Heater Rod</td><td><b>5</b></td><td>Facebook 5</td></tr></table></div>
+      <div class="grid cols">
+        <div class="card rise">
+          <div class="card-head">
+            <h3>Visitors vs Orders <span class="hint">(aane wale vs khareedne wale)</span></h3>
+            <div class="filters" id="rangeFilters">
+              <button data-range="today">Today</button>
+              <button data-range="yesterday">Yesterday</button>
+              <button data-range="7d" class="active">7 days</button>
+              <button data-range="30d">30 days</button>
+              <button data-range="all">All time</button>
+            </div>
+          </div>
+          <div class="legend">
+            <span><i style="background:var(--accent)"></i>Visitors <b id="lgVisitors">1,000</b></span>
+            <span><i style="background:var(--good)"></i>Orders <b id="lgOrders">26</b></span>
+            <span>Conversion (visitor se order) <b id="lgConv">2.6%</b></span>
+          </div>
+          <div class="chart-wrap" id="chartWrap">
+            <svg id="chart" viewBox="0 0 640 240"></svg>
+            <div class="tooltip" id="chartTip"></div>
+          </div>
+        </div>
 
-  <div class="card span12" style="animation-delay:.5s"><h3>Packing Board (order tayyar karein)</h3><p>Card ko drag karke agle column mein chhorein — mobile par card tap karein</p>
-   <div class="board" id="board">
-    <div class="col" data-col="To pack"><h4>To pack <span>(pack karein)</span></h4>
-      <div class="job" draggable="true"><b>#110 · Mobile Holder</b><span class="amt">Rs.1,199</span><br>Karachi · COD<br><span class="chip" style="background:rgba(251,191,36,.18);color:var(--amber)">Pending</span></div>
-      <div class="job" draggable="true"><b>#109 · Heater Rod</b><span class="amt">Rs.1,199</span><br>Lahore · COD<br><span class="chip" style="background:rgba(251,191,36,.18);color:var(--amber)">Pending</span></div></div>
-    <div class="col" data-col="Packed"><h4>Packed <span>(tayyar)</span></h4>
-      <div class="job" draggable="true"><b>#108 · Flip Spray Mop</b><span class="amt">Rs.1,999</span><br>Rawalpindi · COD<br><span class="chip" style="background:rgba(47,140,255,.18);color:var(--blue)">Confirmed</span></div></div>
-    <div class="col" data-col="Shipped"><h4>Shipped <span>(bhej diya)</span></h4>
-      <div class="job" draggable="true"><b>#107 · Heater Rod</b><span class="amt">Rs.1,199</span><br>Multan · COD<br><span class="chip" style="background:rgba(52,211,153,.18);color:var(--green)">Shipped</span></div>
-      <div class="job" draggable="true"><b>#105 · Heater Rod</b><span class="amt">Rs.1,199</span><br>Faisalabad · COD<br><span class="chip" style="background:rgba(52,211,153,.18);color:var(--green)">Shipped</span></div></div>
-    <div class="col" data-col="Delivered"><h4>Delivered <span>(mil gaya)</span></h4><p style="padding:8px">Drop card here</p></div>
-   </div></div>
- </div>
-</section>
+        <div class="card rise">
+          <div class="card-head"><h3>Order status</h3><span class="hint">28 orders</span></div>
+          <div class="gauge-wrap">
+            <div class="gauge">
+              <svg width="104" height="104" viewBox="0 0 104 104">
+                <circle class="track" cx="52" cy="52" r="44"/>
+                <circle class="arc" id="gaugeArc" cx="52" cy="52" r="44"/>
+              </svg>
+              <div class="gauge-num"><span data-count="82" data-suffix="%">0%</span></div>
+            </div>
+            <div class="status-rows">
+              <div class="srow"><span class="sname">Shipped</span><div class="bar"><i data-w="82" style="background:var(--good)"></i></div><span class="sval">23</span></div>
+              <div class="srow"><span class="sname">Pending</span><div class="bar"><i data-w="7" style="background:var(--warn)"></i></div><span class="sval">2</span></div>
+              <div class="srow"><span class="sname">Confirmed</span><div class="bar"><i data-w="4" style="background:var(--accent)"></i></div><span class="sval">1</span></div>
+              <div class="srow"><span class="sname">Cancelled</span><div class="bar"><i data-w="7" style="background:var(--bad)"></i></div><span class="sval">2</span></div>
+            </div>
+          </div>
+          <div class="seg">
+            <i data-w="82" style="background:var(--good)"></i>
+            <i data-w="7" style="background:var(--warn)"></i>
+            <i data-w="4" style="background:var(--accent)"></i>
+            <i data-w="7" style="background:var(--bad)"></i>
+          </div>
+          <div class="seg-legend">
+            <span><i style="background:var(--good)"></i>Shipped 82%</span>
+            <span><i style="background:var(--warn)"></i>Pending 7%</span>
+            <span><i style="background:var(--accent)"></i>Confirmed 4%</span>
+            <span><i style="background:var(--bad)"></i>Cancelled 7%</span>
+          </div>
+        </div>
+      </div>
 
-<section class="view" id="v-orders"><div class="top"><div><h1>Orders</h1><div class="sub">28 total · 2 pending · 23 shipped · 2 cancelled</div></div><div class="pill">Export CSV</div></div>
- <div class="card"><table><tr><th>Order</th><th>Item</th><th>City</th><th>Total</th><th>Status</th></tr>
- <tr><td>#110</td><td>Mobile Holder 360°</td><td>Karachi</td><td>Rs.1,199</td><td><span class="chip" style="background:rgba(251,191,36,.18);color:var(--amber)">Pending</span></td></tr>
- <tr><td>#109</td><td>Heater Rod</td><td>Lahore</td><td>Rs.1,199</td><td><span class="chip" style="background:rgba(251,191,36,.18);color:var(--amber)">Pending</span></td></tr>
- <tr><td>#108</td><td>Flip Spray Mop</td><td>Rawalpindi</td><td>Rs.1,999</td><td><span class="chip" style="background:rgba(47,140,255,.18);color:var(--blue)">Confirmed</span></td></tr>
- <tr><td>#107</td><td>Heater Rod</td><td>Multan</td><td>Rs.1,199</td><td><span class="chip" style="background:rgba(52,211,153,.18);color:var(--green)">Shipped</span></td></tr></table></div></section>
+      <div class="grid cols">
+        <div class="card rise">
+          <div class="card-head"><h3>Traffic sources <span class="hint">(log kahan se aaye)</span></h3><span class="hint">Last 7 days</span></div>
+          <div class="trow"><span class="tname">Facebook</span><div class="bar"><i data-w="72" style="background:var(--accent)"></i></div><span class="tval"><b>715</b> · 72%</span></div>
+          <div class="trow"><span class="tname">Direct / WhatsApp</span><div class="bar"><i data-w="17" style="background:var(--muted)"></i></div><span class="tval"><b>170</b> · 17%</span></div>
+          <div class="trow"><span class="tname">Instagram</span><div class="bar"><i data-w="10" style="background:var(--bad)"></i></div><span class="tval"><b>104</b> · 10%</span></div>
+          <div class="trow"><span class="tname">Other</span><div class="bar"><i data-w="2" style="background:var(--faint)"></i></div><span class="tval"><b>6</b> · 1%</span></div>
+        </div>
 
-<section class="view" id="v-abandoned"><div class="top"><div><h1>Abandoned Checkout</h1><div class="sub">Order adhoora chhorne wale (WhatsApp karein)</div></div></div>
- <div class="card"><p style="font-size:14px;color:var(--txt)">3 log checkout par ruk gaye — teeno Mobile Holder. WhatsApp message tayyar hai, aik tap par khulega.</p></div></section>
+        <div class="card rise">
+          <div class="card-head"><h3>Top products</h3><span class="hint">Orders ke hisaab se</span></div>
+          <div class="prow">
+            <div class="thumb"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><rect x="7" y="2" width="10" height="20" rx="2"/><path d="M12 18h.01"/></svg></div>
+            <div><div class="pname">Flexible Mobile Holder 360°</div><div class="psplit">Facebook 7 · Instagram 1 · Direct 1</div></div>
+            <div class="porders"><b data-count="9">0</b><span>orders</span></div>
+          </div>
+          <div class="prow">
+            <div class="thumb"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22v-7"/><path d="M9 15h6l1-9H8z"/><path d="M12 6V2"/></svg></div>
+            <div><div class="pname">Flip Spray Mop</div><div class="psplit">Facebook 5 · Direct 1</div></div>
+            <div class="porders"><b data-count="6">0</b><span>orders</span></div>
+          </div>
+          <div class="prow">
+            <div class="thumb"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v4"/><path d="M8 6h8l-1 14a2 2 0 0 1-2 2h-2a2 2 0 0 1-2-2z"/><path d="M9.5 12h5"/></svg></div>
+            <div><div class="pname">Electric Water Heater Rod</div><div class="psplit">Facebook 4 · Instagram 1</div></div>
+            <div class="porders"><b data-count="5">0</b><span>orders</span></div>
+          </div>
+        </div>
+      </div>
 
-<section class="view" id="v-products"><div class="top"><div><h1>Products</h1><div class="sub">32 / 32 live · price khud badlein, developer nahi chahiye</div></div><div class="pill">+ Add New Product</div></div>
- <div class="card"><table><tr><th>Product</th><th>Category</th><th>Price</th><th>Stock</th></tr>
- <tr><td>Windshield Crack Repair Kit</td><td>Car Accessories</td><td>Rs.1,499</td><td>In Stock</td></tr>
- <tr><td>Flexible Mobile Holder 360°</td><td>Mobile Accessories</td><td>Rs.1,199</td><td>In Stock</td></tr>
- <tr><td>Flip Spray Mop</td><td>Home &amp; Kitchen</td><td>Rs.1,999</td><td>In Stock</td></tr></table></div></section>
+      <div class="card rise">
+        <div class="card-head"><h3>Packing board <span class="hint">(card drag karke column badlein)</span></h3></div>
+        <div class="board" id="board">
+          <div class="col" data-col="To pack"><h4>To pack <span class="col-count">2</span></h4>
+            <div class="bcard" draggable="true"><div class="bid">Order #110</div><div class="bitem">Mobile Holder 360° × 1 · Karachi</div><div class="bfoot"><b>Rs. 1,199</b><span class="muted">COD</span></div></div>
+            <div class="bcard" draggable="true"><div class="bid">Order #109</div><div class="bitem">Heater Rod × 1 · Lahore</div><div class="bfoot"><b>Rs. 1,199</b><span class="muted">COD</span></div></div>
+          </div>
+          <div class="col" data-col="Packed"><h4>Packed <span class="col-count">1</span></h4>
+            <div class="bcard" draggable="true"><div class="bid">Order #108</div><div class="bitem">Flip Spray Mop × 1 · Islamabad</div><div class="bfoot"><b>Rs. 1,999</b><span class="muted">COD</span></div></div>
+          </div>
+          <div class="col" data-col="Shipped"><h4>Shipped <span class="col-count">2</span></h4>
+            <div class="bcard" draggable="true"><div class="bid">Order #107</div><div class="bitem">Mobile Holder 360° × 1 · Faisalabad</div><div class="bfoot"><b>Rs. 1,199</b><span class="muted">COD</span></div></div>
+            <div class="bcard" draggable="true"><div class="bid">Order #105</div><div class="bitem">Heater Rod × 1 · Rawalpindi</div><div class="bfoot"><b>Rs. 1,199</b><span class="muted">COD</span></div></div>
+          </div>
+          <div class="col" data-col="Delivered"><h4>Delivered <span class="col-count">0</span></h4></div>
+        </div>
+      </div>
+      <p class="note">Preview hai — numbers asal Tapkart ke hain, live data asal dashboard mein connect hoga.</p>
+    </section>
 
-<section class="view" id="v-cats"><div class="top"><div><h1>Categories</h1><div class="sub">Store ke hisse (nav mein dikhte hain)</div></div></div>
- <div class="card"><table><tr><th>Category</th><th>Products</th><th>Visible</th></tr>
- <tr><td>Car Accessories</td><td>5</td><td>Yes</td></tr><tr><td>Mobile Accessories</td><td>1</td><td>Yes</td></tr>
- <tr><td>Health &amp; Beauty</td><td>7</td><td>Yes</td></tr><tr><td>Home &amp; Kitchen</td><td>19</td><td>Yes</td></tr></table></div></section>
-</main></div>
+    <section class="view" id="view-orders">
+      <div class="topbar"><div><h1>Orders</h1><p>28 total · 2 pending · 23 shipped</p></div></div>
+      <div class="card"><table>
+        <thead><tr><th>Order</th><th>Items</th><th>City</th><th>Total</th><th>Status</th></tr></thead>
+        <tbody>
+          <tr><td><b>#110</b><div class="muted small">24 Dec, 3:46 pm</div></td><td>Mobile Holder 360° × 1</td><td class="muted">Karachi</td><td><b>Rs. 1,199</b></td><td><span class="chip shipped"><i></i>Shipped</span></td></tr>
+          <tr><td><b>#109</b><div class="muted small">24 Dec, 1:12 pm</div></td><td>Heater Rod × 1</td><td class="muted">Lahore</td><td><b>Rs. 1,199</b></td><td><span class="chip pending"><i></i>Pending</span></td></tr>
+          <tr><td><b>#108</b><div class="muted small">24 Dec, 11:03 am</div></td><td>Flip Spray Mop × 1</td><td class="muted">Islamabad</td><td><b>Rs. 1,999</b></td><td><span class="chip confirmed"><i></i>Confirmed</span></td></tr>
+          <tr><td><b>#107</b><div class="muted small">24 Dec, 3:00 am</div></td><td>Mobile Holder 360° × 1</td><td class="muted">Faisalabad</td><td><b>Rs. 1,199</b></td><td><span class="chip shipped"><i></i>Shipped</span></td></tr>
+          <tr><td><b>#105</b><div class="muted small">24 Dec, 12:38 am</div></td><td>Heater Rod × 1</td><td class="muted">Rawalpindi</td><td><b>Rs. 1,199</b></td><td><span class="chip shipped"><i></i>Shipped</span></td></tr>
+          <tr><td><b>#104</b><div class="muted small">23 Dec, 11:57 pm</div></td><td>Heater Rod × 1</td><td class="muted">Multan</td><td><b>Rs. 1,199</b></td><td><span class="chip pending"><i></i>Pending</span></td></tr>
+        </tbody></table></div>
+    </section>
+
+    <section class="view" id="view-abandoned">
+      <div class="topbar"><div><h1>Abandoned Checkout</h1><p>Checkout adhoora chhorne wale — WhatsApp par rabta karein</p></div></div>
+      <div class="card"><table>
+        <thead><tr><th>Customer</th><th>Product</th><th>City</th><th>Time</th><th></th></tr></thead>
+        <tbody>
+          <tr><td><b>Customer A</b></td><td>Mobile Holder 360° × 1</td><td class="muted">Fort Abbas</td><td class="muted">12 min pehle</td><td><span class="chip confirmed"><i></i>WhatsApp karein</span></td></tr>
+          <tr><td><b>Customer B</b></td><td>Mobile Holder 360° × 1</td><td class="muted">Lahore</td><td class="muted">22 ghante pehle</td><td><span class="chip confirmed"><i></i>WhatsApp karein</span></td></tr>
+          <tr><td><b>Customer C</b></td><td>Mobile Holder 360° × 1</td><td class="muted">Karachi</td><td class="muted">1 din pehle</td><td><span class="chip confirmed"><i></i>WhatsApp karein</span></td></tr>
+        </tbody></table></div>
+    </section>
+
+    <section class="view" id="view-products">
+      <div class="topbar"><div><h1>Products</h1><p>32 products · 4 categories</p></div></div>
+      <div class="card"><table>
+        <thead><tr><th>Product</th><th>Category</th><th>Price</th><th>Stock</th><th>Status</th></tr></thead>
+        <tbody>
+          <tr><td><b>Windshield Crack Repair Kit</b></td><td class="muted">Car Accessories</td><td><b>Rs. 1,499</b> <span class="muted small" style="text-decoration:line-through">1,999</span></td><td class="muted">In stock</td><td><span class="chip shipped"><i></i>Live</span></td></tr>
+          <tr><td><b>Flexible Mobile Holder 360°</b></td><td class="muted">Mobile Accessories</td><td><b>Rs. 1,199</b> <span class="muted small" style="text-decoration:line-through">1,899</span></td><td class="muted">In stock</td><td><span class="chip shipped"><i></i>Live</span></td></tr>
+          <tr><td><b>Electric Water Heater Rod</b></td><td class="muted">Home &amp; Kitchen</td><td><b>Rs. 1,199</b> <span class="muted small" style="text-decoration:line-through">1,799</span></td><td class="muted">In stock</td><td><span class="chip shipped"><i></i>Live</span></td></tr>
+          <tr><td><b>Flip Spray Mop</b></td><td class="muted">Home &amp; Kitchen</td><td><b>Rs. 1,999</b></td><td class="muted">In stock</td><td><span class="chip shipped"><i></i>Live</span></td></tr>
+        </tbody></table></div>
+    </section>
+
+    <section class="view" id="view-categories">
+      <div class="topbar"><div><h1>Categories</h1><p>Store ke nav aur footer mein nazar aati hain</p></div></div>
+      <div class="card"><table>
+        <thead><tr><th>Category</th><th>Products</th><th>Visible</th></tr></thead>
+        <tbody>
+          <tr><td><b>Car Accessories</b></td><td class="muted">5</td><td><span class="chip shipped"><i></i>Visible</span></td></tr>
+          <tr><td><b>Mobile Accessories</b></td><td class="muted">1</td><td><span class="chip shipped"><i></i>Visible</span></td></tr>
+          <tr><td><b>Health &amp; Beauty</b></td><td class="muted">7</td><td><span class="chip shipped"><i></i>Visible</span></td></tr>
+          <tr><td><b>Home &amp; Kitchen</b></td><td class="muted">19</td><td><span class="chip shipped"><i></i>Visible</span></td></tr>
+        </tbody></table></div>
+    </section>
+  </main>
+</div>
 <div class="toast" id="toast"></div>
-<script>
-const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
-// count-up (video 1 style)
-$$('[data-count]').forEach(el=>{const end=+el.dataset.count,t0=performance.now();
- const tick=t=>{const p=Math.min(1,(t-t0)/1400),e=1-Math.pow(1-p,3);el.textContent=Math.round(end*e);if(p<1)requestAnimationFrame(tick)};requestAnimationFrame(tick)});
-// bars + gauge
-setTimeout(()=>{$$('[data-w]').forEach(el=>el.style.width=el.dataset.w);$('#arc').style.strokeDashoffset=252*(1-.82)},250);
-// nav switch
-$('#nav').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
- $$('#nav button').forEach(x=>x.classList.remove('on'));b.classList.add('on');
- $$('.view').forEach(v=>v.classList.remove('on'));$('#v-'+b.dataset.v).classList.add('on');window.scrollTo({top:0,behavior:'smooth'})});
-// dark/light wipe (video 2 style)
-$('#mode').onclick=()=>{document.body.classList.toggle('light');draw(1)};
-// live ticker
-let visitors=38;setInterval(()=>{visitors=Math.max(24,visitors+Math.round(Math.random()*6-3));
- $('#liveTxt').textContent='Live · '+visitors+' visitors now (abhi store par)'},2600);
-// chart morph + tooltip (video 1+3 style)
-const DATA={today:{v:[12,28,44,61,49,72,58],o:[0,1,1,2,1,2,1],l:['9am','11am','1pm','3pm','5pm','7pm','9pm']},
- yesterday:{v:[40,90,160,240,190,300,476],o:[1,2,3,4,3,5,6],l:['Mon','Tue','Wed','Thu','Fri','Sat','Sun']},
- '7d':{v:[46,120,284,210,476,320,194],o:[1,3,6,4,11,5,4],l:['Fri','Sat','Sun','Mon','Tue','Wed','Thu']},
- '30d':{v:[80,140,110,220,180,300,260,420,340,476],o:[2,3,2,5,4,7,6,9,7,11],l:['W1','','W2','','W3','','W4','','','Today']},
- all:{v:[20,60,120,200,320,480,715],o:[0,2,5,9,14,20,28],l:['Oct','','Nov','','Dec','','Now']}};
-let cur=DATA['7d'],from=cur,anim=1;
-const cv=$('#chart'),ctx=cv.getContext('2d');
-function smooth(pts){ctx.beginPath();ctx.moveTo(pts[0][0],pts[0][1]);
- for(let i=0;i<pts.length-1;i++){const[x,y]=pts[i],[nx,ny]=pts[i+1],mx=(x+nx)/2;ctx.quadraticCurveTo(x,y,mx,(y+ny)/2);ctx.quadraticCurveTo(mx,(y+ny)/2,nx,ny)}}
-function draw(p){const W=cv.width,H=cv.height;ctx.clearRect(0,0,W,H);
- const mix=a=>a.map((v,i)=>{const f=from[a===cur.v?'v':'o'];const fv=f[Math.min(i,f.length-1)]||0;return fv+(v-fv)*p});
- const vs=mix(cur.v),os=mix(cur.o),max=Math.max(...cur.v)*1.15,omax=Math.max(...cur.o)*1.4;
- const X=i=>50+i*(W-90)/(cur.v.length-1),Yv=v=>H-40-(v/max)*(H-80),Yo=v=>H-40-(v/omax)*(H-80);
- ctx.strokeStyle='rgba(140,190,255,.12)';ctx.fillStyle=getComputedStyle(document.body).getPropertyValue('--mut');ctx.font='12px Inter';
- for(let i=0;i<4;i++){const y=40+i*(H-80)/3;ctx.beginPath();ctx.moveTo(50,y);ctx.lineTo(W-40,y);ctx.stroke()}
- cur.l.forEach((l,i)=>ctx.fillText(l,X(i)-12,H-14));
- // visitors area
- const vp=vs.map((v,i)=>[X(i),Yv(v)]);smooth(vp);ctx.lineTo(X(vs.length-1),H-40);ctx.lineTo(50,H-40);ctx.closePath();
- const gr=ctx.createLinearGradient(0,0,0,H);gr.addColorStop(0,'rgba(47,140,255,.45)');gr.addColorStop(1,'rgba(47,140,255,0)');ctx.fillStyle=gr;ctx.fill();
- smooth(vp);ctx.strokeStyle='#2f8cff';ctx.lineWidth=3;ctx.lineCap='round';ctx.stroke();
- const op=os.map((v,i)=>[X(i),Yo(v)]);smooth(op);ctx.setLineDash([2,6]);ctx.strokeStyle='rgba(163,230,53,.55)';ctx.lineWidth=2;ctx.stroke();ctx.setLineDash([]);
- smooth(op);ctx.strokeStyle='#a3e635';ctx.lineWidth=3;ctx.stroke();
- op.forEach(([x,y])=>{ctx.beginPath();ctx.arc(x,y,4.5,0,7);ctx.fillStyle='#a3e635';ctx.fill();ctx.strokeStyle='#0a1a0a';ctx.lineWidth=2;ctx.stroke()});
- cv._pts=vp}
-function animate(){const t0=performance.now();const step=t=>{anim=Math.min(1,(t-t0)/800);draw(1-Math.pow(1-anim,3));if(anim<1)requestAnimationFrame(step)};requestAnimationFrame(step)}
-draw(0);animate();
-$('#filters').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
- $$('#filters button').forEach(x=>x.classList.remove('on'));b.classList.add('on');from=cur;cur=DATA[b.dataset.f];animate()});
-cv.addEventListener('mousemove',e=>{const r=cv.getBoundingClientRect(),x=(e.clientX-r.left)*(cv.width/r.width);
- let best=0,bd=1e9;(cv._pts||[]).forEach((p,i)=>{const d=Math.abs(p[0]-x);if(d<bd){bd=d;best=i}});
- $('#tip').textContent=cur.l[best]+' · '+cur.v[best]+' visitors · '+cur.o[best]+' orders';draw(1);
- const[x2,y2]=cv._pts[best];ctx.beginPath();ctx.arc(x2,y2,7,0,7);ctx.strokeStyle='#fff';ctx.lineWidth=2.5;ctx.stroke()});
-cv.addEventListener('mouseleave',()=>{$('#tip').textContent='';draw(1)});
-// packing board drag (video 3 style) + tap-to-move mobile
-let dragEl=null;
-function toast(msg){const t=$('#toast');t.textContent=msg;t.classList.add('show');clearTimeout(t._h);t._h=setTimeout(()=>t.classList.remove('show'),2400)}
-$$('.job').forEach(j=>{
- j.addEventListener('dragstart',()=>{dragEl=j;j.classList.add('drag')});
- j.addEventListener('dragend',()=>{j.classList.remove('drag');$$('.col').forEach(c=>c.classList.remove('over'))});
- j.addEventListener('click',()=>{const cols=$$('.col'),i=cols.indexOf(j.parentElement);
-   if(i<cols.length-1){cols[i+1].appendChild(j);toast('Moved to '+cols[i+1].dataset.col+' ✓')}})});
-$$('.col').forEach(c=>{
- c.addEventListener('dragover',e=>{e.preventDefault();c.classList.add('over')});
- c.addEventListener('dragleave',()=>c.classList.remove('over'));
- c.addEventListener('drop',e=>{e.preventDefault();c.classList.remove('over');
-   if(dragEl&&dragEl.parentElement!==c){c.appendChild(dragEl);toast('Moved to '+c.dataset.col+' ✓')}})});
-</script></body></html>
 
-<!-- preview v2 -->
+<script>
+(function(){
+'use strict';
+var EASE=function(t){return 1-Math.pow(1-t,4);};
+var reduceMotion=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+function countUp(el,target,dur,suffix){
+  suffix=suffix||'';
+  if(reduceMotion||target===0){el.textContent=target.toLocaleString('en-US')+suffix;return;}
+  var start=null;
+  function frame(ts){
+    if(!start)start=ts;
+    var p=Math.min((ts-start)/dur,1);
+    el.textContent=Math.round(target*EASE(p)).toLocaleString('en-US')+suffix;
+    if(p<1)requestAnimationFrame(frame);
+  }
+  requestAnimationFrame(frame);
+}
+
+document.querySelectorAll('#view-dashboard .rise').forEach(function(el,i){
+  setTimeout(function(){el.classList.add('in');},60+i*70);
+});
+setTimeout(function(){
+  document.querySelectorAll('[data-count]').forEach(function(el,i){
+    setTimeout(function(){countUp(el,parseInt(el.dataset.count,10),1400,el.dataset.suffix||'');},i*60);
+  });
+  document.querySelectorAll('.bar i, .seg i').forEach(function(el,i){
+    setTimeout(function(){el.style.width=el.dataset.w+'%';},i*50);
+  });
+  var arc=document.getElementById('gaugeArc'),C=2*Math.PI*44;
+  arc.style.strokeDasharray=C;arc.style.strokeDashoffset=C;
+  arc.getBoundingClientRect();
+  arc.style.transition='stroke-dashoffset 1.5s cubic-bezier(.22,1,.36,1)';
+  arc.style.strokeDashoffset=C*(1-0.82);
+},250);
+
+document.querySelectorAll('.spark path:not(.area)').forEach(function(p){
+  var len=p.getTotalLength();
+  p.style.strokeDasharray=len;p.style.strokeDashoffset=len;
+  p.getBoundingClientRect();
+  p.style.transition='stroke-dashoffset 1.4s cubic-bezier(.22,1,.36,1) .3s';
+  p.style.strokeDashoffset='0';
+});
+
+var live=194;
+setInterval(function(){
+  if(Math.random()>0.35)live++;
+  document.getElementById('liveVisitors').textContent=live;
+},6000);
+
+/* chart */
+var DATA={
+  today:{labels:['12am','3am','6am','9am','12pm','3pm','6pm','9pm'],visitors:[6,3,9,28,44,52,38,14],orders:[1,0,0,1,1,1,0,0]},
+  yesterday:{labels:['12am','3am','6am','9am','12pm','3pm','6pm','9pm'],visitors:[14,8,22,64,98,112,96,62],orders:[1,0,1,2,3,2,1,1]},
+  '7d':{labels:['Fri','Sat','Sun','Mon','Tue','Wed','Thu'],visitors:[38,52,61,46,284,476,194],orders:[0,1,1,1,6,11,4]},
+  '30d':{labels:['Week 1','Week 2','Week 3','Week 4'],visitors:[120,210,340,1000],orders:[2,4,8,26]},
+  all:{labels:['Nov','Dec w1','Dec w2','Dec w3','Dec w4'],visitors:[80,140,260,520,1000],orders:[0,1,3,9,26]}
+};
+var W=640,H=240,PAD={l:8,r:8,t:16,b:28};
+var svg=document.getElementById('chart'),tip=document.getElementById('chartTip'),wrap=document.getElementById('chartWrap');
+var current=null,animId=null,activeData=DATA['7d'];
+
+function pointsFor(series,max){
+  var iw=W-PAD.l-PAD.r,ih=H-PAD.t-PAD.b;
+  return series.map(function(v,i){
+    return [PAD.l+(series.length===1?iw/2:iw*i/(series.length-1)),PAD.t+ih-(max?(v/max)*ih:0)];
+  });
+}
+function smoothPath(pts){
+  if(pts.length<3)return 'M'+pts.map(function(p){return p.join(',');}).join(' L');
+  var d='M'+pts[0][0]+','+pts[0][1];
+  for(var i=0;i<pts.length-1;i++){
+    var p0=pts[Math.max(0,i-1)],p1=pts[i],p2=pts[i+1],p3=pts[Math.min(pts.length-1,i+2)];
+    d+=' C'+(p1[0]+(p2[0]-p0[0])/6).toFixed(1)+','+(p1[1]+(p2[1]-p0[1])/6).toFixed(1)+' '+
+        (p2[0]-(p3[0]-p1[0])/6).toFixed(1)+','+(p2[1]-(p3[1]-p1[1])/6).toFixed(1)+' '+
+        p2[0].toFixed(1)+','+p2[1].toFixed(1);
+  }
+  return d;
+}
+function resample(arr,n){
+  if(arr.length===n)return arr.slice();
+  var out=[];
+  for(var i=0;i<n;i++){
+    var pos=i*(arr.length-1)/(n-1),lo=Math.floor(pos),hi=Math.min(arr.length-1,lo+1);
+    out.push(arr[lo]+(arr[hi]-arr[lo])*(pos-lo));
+  }
+  return out;
+}
+function render(vPts,oPts,labels,showDots){
+  var grid='';
+  for(var g=0;g<=3;g++){
+    var y=PAD.t+(H-PAD.t-PAD.b)*g/3;
+    grid+='<line x1="'+PAD.l+'" y1="'+y+'" x2="'+(W-PAD.r)+'" y2="'+y+'" stroke="var(--line)" stroke-width="1"/>';
+  }
+  var vPath=smoothPath(vPts),oPath=smoothPath(oPts);
+  var area=vPath+' L'+vPts[vPts.length-1][0]+','+(H-PAD.b)+' L'+vPts[0][0]+','+(H-PAD.b)+' Z';
+  var dots=showDots?vPts.map(function(p,i){
+    return '<circle class="pt" data-i="'+i+'" cx="'+p[0]+'" cy="'+p[1]+'" r="14" fill="transparent"/>'+
+           '<circle cx="'+p[0]+'" cy="'+p[1]+'" r="3" fill="var(--panel)" stroke="var(--accent)" stroke-width="2" pointer-events="none"/>';
+  }).join(''):'';
+  var xlabels=labels.map(function(l,i){
+    var x=vPts[Math.round(i*(vPts.length-1)/(labels.length-1))][0];
+    return '<text x="'+x+'" y="'+(H-8)+'" text-anchor="middle" font-size="11" fill="var(--faint)">'+l+'</text>';
+  }).join('');
+  svg.innerHTML=grid+
+    '<path d="'+area+'" fill="var(--accent-soft)"/>'+
+    '<path d="'+vPath+'" fill="none" stroke="var(--accent)" stroke-width="2" stroke-linecap="round"/>'+
+    '<path d="'+oPath+'" fill="none" stroke="var(--good)" stroke-width="2" stroke-linecap="round"/>'+
+    dots+xlabels;
+  if(showDots)bindPoints(labels);
+}
+function bindPoints(labels){
+  svg.querySelectorAll('.pt').forEach(function(c){
+    function show(){
+      var i=parseInt(c.dataset.i,10),rect=wrap.getBoundingClientRect();
+      var x=parseFloat(c.getAttribute('cx'))/W*rect.width;
+      var y=parseFloat(c.getAttribute('cy'))/H*rect.height;
+      tip.innerHTML='<div class="t-date">'+labels[i]+'</div><b>'+activeData.visitors[i].toLocaleString('en-US')+'</b> visitors<br><b>'+activeData.orders[i]+'</b> orders';
+      tip.style.left=Math.max(56,Math.min(rect.width-56,x))+'px';
+      tip.style.top=y+'px';
+      tip.classList.add('show');
+    }
+    c.addEventListener('mouseenter',show);
+    c.addEventListener('click',show);
+    c.addEventListener('mouseleave',function(){tip.classList.remove('show');});
+  });
+}
+function drawChart(key,animate){
+  var d=DATA[key];activeData=d;
+  var vTarget=pointsFor(d.visitors,Math.max.apply(null,d.visitors)*1.15);
+  var oTarget=pointsFor(d.orders,(Math.max.apply(null,d.orders)*1.6)||1);
+  var vSum=d.visitors.reduce(function(a,b){return a+b;},0);
+  var oSum=d.orders.reduce(function(a,b){return a+b;},0);
+  document.getElementById('lgVisitors').textContent=vSum.toLocaleString('en-US');
+  document.getElementById('lgOrders').textContent=oSum;
+  document.getElementById('lgConv').textContent=vSum?(oSum/vSum*100).toFixed(1)+'%':'0%';
+  if(!animate||reduceMotion||!current){
+    current={v:vTarget,o:oTarget};render(vTarget,oTarget,d.labels,true);return;
+  }
+  var n=Math.max(current.v.length,vTarget.length,24);
+  var vFrom=resample(current.v.map(function(p){return p[1];}),n);
+  var oFrom=resample(current.o.map(function(p){return p[1];}),n);
+  var vTo=resample(vTarget.map(function(p){return p[1];}),n);
+  var oTo=resample(oTarget.map(function(p){return p[1];}),n);
+  var iw=W-PAD.l-PAD.r,xs=[];
+  for(var i=0;i<n;i++)xs.push(PAD.l+iw*i/(n-1));
+  var start=null,dur=750;
+  if(animId)cancelAnimationFrame(animId);
+  function frame(ts){
+    if(!start)start=ts;
+    var p=Math.min((ts-start)/dur,1),e=EASE(p);
+    if(p<1){
+      render(xs.map(function(x,i){return[x,vFrom[i]+(vTo[i]-vFrom[i])*e];}),
+             xs.map(function(x,i){return[x,oFrom[i]+(oTo[i]-oFrom[i])*e];}),d.labels,false);
+      animId=requestAnimationFrame(frame);
+    }else{
+      current={v:vTarget,o:oTarget};render(vTarget,oTarget,d.labels,true);
+    }
+  }
+  animId=requestAnimationFrame(frame);
+}
+(function(){
+  var d=DATA['7d'],flat=d.visitors.map(function(){return 0;});
+  current={v:pointsFor(flat,1),o:pointsFor(flat,1)};
+  render(current.v,current.o,d.labels,false);
+  setTimeout(function(){drawChart('7d',true);},350);
+})();
+document.getElementById('rangeFilters').addEventListener('click',function(e){
+  var btn=e.target.closest('button');if(!btn)return;
+  this.querySelectorAll('button').forEach(function(b){b.classList.remove('active');});
+  btn.classList.add('active');tip.classList.remove('show');
+  drawChart(btn.dataset.range,true);
+});
+
+/* views */
+document.querySelectorAll('.nav-item').forEach(function(item){
+  item.addEventListener('click',function(){
+    document.querySelectorAll('.nav-item').forEach(function(n){n.classList.remove('active');});
+    item.classList.add('active');
+    document.querySelectorAll('.view').forEach(function(v){v.classList.remove('on');});
+    document.getElementById('view-'+item.dataset.view).classList.add('on');
+    window.scrollTo({top:0,behavior:'smooth'});
+  });
+});
+
+/* theme */
+document.getElementById('themeBtn').addEventListener('click',function(){
+  var light=document.body.classList.toggle('light');
+  document.getElementById('themeLabel').textContent=light?'Dark mode':'Light mode';
+});
+
+/* board */
+var toast=document.getElementById('toast'),toastTimer;
+function showToast(msg){
+  toast.textContent=msg;toast.classList.add('show');
+  clearTimeout(toastTimer);
+  toastTimer=setTimeout(function(){toast.classList.remove('show');},2400);
+}
+function refreshCounts(){
+  document.querySelectorAll('.col').forEach(function(col){
+    col.querySelector('.col-count').textContent=col.querySelectorAll('.bcard').length;
+  });
+}
+var dragged=null;
+document.querySelectorAll('.bcard').forEach(function(card){
+  card.addEventListener('dragstart',function(){dragged=card;card.classList.add('dragging');});
+  card.addEventListener('dragend',function(){card.classList.remove('dragging');dragged=null;});
+  card.addEventListener('click',function(){
+    if(window.innerWidth>720)return;
+    var next=card.closest('.col').nextElementSibling;
+    if(next&&next.classList.contains('col')){
+      next.appendChild(card);refreshCounts();
+      showToast(card.querySelector('.bid').textContent+' → '+next.dataset.col);
+    }
+  });
+});
+document.querySelectorAll('.col').forEach(function(col){
+  col.addEventListener('dragover',function(e){e.preventDefault();col.classList.add('over');});
+  col.addEventListener('dragleave',function(){col.classList.remove('over');});
+  col.addEventListener('drop',function(e){
+    e.preventDefault();col.classList.remove('over');
+    if(dragged&&dragged.closest('.col')!==col){
+      col.appendChild(dragged);refreshCounts();
+      showToast(dragged.querySelector('.bid').textContent+' → '+col.dataset.col);
+    }
+  });
+});
+})();
+</script>
+</body>
+</html>
